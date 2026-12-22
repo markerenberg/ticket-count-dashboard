@@ -70,14 +70,6 @@ Ticket counts exclude comps. `weeks_out = 0` is the cumulative count through the
 - **Charts:** every line chart has a legend, a crosshair tooltip and a "View as table" toggle, so values never rely on color alone. Filter controls are native `select` elements and toggle buttons (`aria-pressed`) with visible focus states.
 - **Typography:** Helvetica Neue, then Helvetica, then Arial.
 
-### Known limitations
-
-- Simulated data only; patterns in it (genre affinity by market, seasonality, sell-out rates) were built in by the generator.
-- Several venues and markets have only one or two shows, so their genre mix and sell-through are thin.
-- Ticket revenue and pricing are intentionally not modelled.
-- The basemap is a simplified outline without provinces or lakes.
-- d3 loads from a CDN, so the page needs internet access to load the library.
-
 ### Using real data
 
 Replace the files in `docs/data/` with real exports that keep the same column names (the app reads `shows_flat.csv`, `weekly_sales_long.csv`, `venues.csv`, `artists.csv`). If a new market or genre appears, check the genre/market color and capacity band logic in `app.js` (`FAMILIES`, `FAMILY_COLOR`, `BANDS`).
@@ -85,27 +77,6 @@ Replace the files in `docs/data/` with real exports that keep the same column na
 ## The sample data
 
 20 anonymized artists ("Artist 1" to "Artist 20") across 15 EDM subgenres, 20 Canadian venues in 9 markets (Toronto, Montreal, Vancouver, Calgary, Edmonton, Winnipeg, Ottawa, Halifax and Quebec City), and 112 shows in 2026. Weekly ticket counts lead up to each show, with day-of-show and final tickets.
-
-## Repo layout
-
-- `docs/` is the website (what GitHub Pages serves).
-- `data/` holds the full sample data exports, including the weekly ticket tracker workbook (`EDM_Weekly_Ticket_Tracker_2026.xlsx`: one tab per artist, an All Shows tab and an Artist Summary).
-- `scripts/` holds the scripts that generated the sample data (reference only; paths are hard-coded).
-
-## Run it locally
-
-Browsers block reading the CSV files when you open `index.html` straight from disk, so serve the folder:
-
-```
-cd docs
-python -m http.server 8000
-```
-
-Then open http://localhost:8000.
-
-## Deploy with GitHub Pages
-
-In the repository, go to **Settings > Pages**, set the source to **Deploy from a branch**, choose the `main` branch and the `/docs` folder, and save. The site is then available at `https://markerenberg.github.io/ticket-count-dashboard/`. A custom domain can be added under the same settings page.
 
 ## Credits
 
