@@ -2,29 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ticket Count Dashboard (prototype)</title>
-<meta name="claude:search" content="A multipage analytics dashboard prototype for touring electronic music. Pages rank top venues and markets, map venues across Canada by sell-through with genre, artist and capacity filters, chart ticket sales over time and sales pace, and rank artists by tickets sold. It uses simulated sample data and a clean blue-and-neutral look with light and dark themes.">
+<meta name="claude:search" content="A multipage analytics dashboard prototype for touring electronic music. Pages rank top venues and markets, map venues across Canada by sell-through with genre, artist and capacity filters, chart ticket sales over time and sales pace, and rank artists by tickets sold. It uses simulated sample data and a clean blue-and-neutral look in a dark theme.">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header class="top">
   <div class="brand">
-    <span class="logo" aria-hidden="true"></span>
+    <div class="menu">
+      <button id="menu-btn" class="logo-btn" type="button" aria-label="Open menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu-panel"><span id="menu-ic"></span></button>
+      <div id="menu-panel" class="menu-panel" hidden>
+        <nav id="menu-nav" aria-label="Pages"></nav>
+      </div>
+    </div>
     <div>
       <h1>Ticket Count Dashboard</h1>
       <p>Touring EDM &middot; Canada &middot; 2026</p>
     </div>
   </div>
-  <nav id="nav" aria-label="Pages">
-    <a href="#overview" data-page="overview">Overview</a>
-    <a href="#map" data-page="map">Venue map</a>
-    <a href="#trends" data-page="trends">Sales trends</a>
-    <a href="#artists" data-page="artists">Artists</a>
-  </nav>
   <div class="top-right">
     <span class="chip sample" title="All artists, shows and ticket counts are simulated">Sample data</span>
-    <button id="theme" class="btn" type="button" aria-label="Switch color theme">Theme: auto</button>
   </div>
 </header>
 

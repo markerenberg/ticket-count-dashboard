@@ -255,90 +255,325 @@ function fillTable(el, xLabels, series, fmt, xHead) {
 }
 
 /* ================= PAGE: Overview ================= */
+const OV_METRICS = {
+  tickets: { label: "Most tickets", get: a => a.tickets, fmt: v => fmtInt(v), axis: v => d3.format(".2~s")(v) },
+  st: { label: "Fullest", get: a => a.st, fmt: v => Math.round(v * 100) + "% full", axis: v => Math.round(v * 100) + "%" },
+  perShow: { label: "Biggest crowds", get: a => a.perShow, fmt: v => fmtInt(Math.round(v)) + " avg", axis: v => d3.format(".2~s")(v) },
+};
+const dateFmt = d3.timeFormat("%b %-d, %Y");
+const parseDay = s => new Date(s + "T00:00:00");
+
 function renderOverview(root) {
   const f = FS.overview, all = D.shows;
+  if (!f.lineOn) f.lineOn = new Set(D.artists.map(a => a.name));
+  if (!f.genreOn) f.genreOn = new Set(FAMILIES);
+  if (!f.mapMode) f.mapMode = "venue";
+  if (!f.cm) f.cm = "tickets";
   const total = aggregate(all, () => "all")[0];
-  const venues = aggregate(all, s => s.venue), markets = aggregate(all, s => s.market), artists = aggregate(all, s => s.artist);
+  const venues = aggregate(all, s => s.venue), cities = aggregate(all, s => s.market), artists = aggregate(all, s => s.artist), genres = aggregate(all, s => s.sub);
   const best = (list, key, min = 1) => list.filter(a => a.shows >= min).sort((a, b) => b[key] - a[key])[0];
-  const tv = best(venues, "tickets"), tm = best(markets, "tickets"), sv = best(venues, "st", MIN_SHOWS_ST), sm = best(markets, "st", MIN_SHOWS_ST);
+  const topCity = best(cities, "tickets"), topVenue = best(venues, "tickets"), fullVenue = best(venues, "st", MIN_SHOWS_ST), topGenre = best(genres, "tickets");
 
   root.innerHTML = `
-    <div class="page-head"><div><h2>Year in review</h2><p>Top performing venues and markets across all 2026 sample shows.</p></div></div>
-    <div class="grid g5">
-      <div class="card kpi"><div class="l">Tickets sold</div><div class="v">${fmtInt(total.tickets)}</div><div class="n">excl. comps</div></div>
-      <div class="card kpi"><div class="l">Tickets per show</div><div class="v">${fmtInt(Math.round(total.perShow))}</div><div class="n">average</div></div>
-      <div class="card kpi"><div class="l">Sell-through</div><div class="v">${fmtPct(total.st)}</div><div class="n">tickets / capacity</div></div>
-      <div class="card kpi"><div class="l">Shows</div><div class="v">${total.shows}</div><div class="n">${artists.length} artists &middot; ${venues.length} venues</div></div>
-      <div class="card kpi"><div class="l">Sell-outs</div><div class="v">${total.sellouts}</div><div class="n">${fmtPct(total.sellouts / total.shows)} of shows</div></div>
+    <div class="hero"><h2>How did 2026 go?</h2></div>
+    <p class="lead">This year, <b>${artists.length} artists</b> played <b>${total.shows} shows</b> at <b>${venues.length} venues</b> across <b>${cities.length} Canadian cities</b>, selling <b>${fmtInt(total.tickets)} tickets</b>. On average, <b>${Math.round(total.st * 100)}% of seats were filled</b> and <b>${total.sellouts} shows sold out</b>.</p>
+    <div class="grid g4">
+      <div class="card stat tint" style="--c:var(--s1)"><div class="big">${fmtInt(total.tickets)}</div><div class="what">Tickets sold</div><div class="help">Across every show this year (free comp tickets not counted)</div></div>
+      <div class="card stat tint" style="--c:var(--s3)"><div class="big">${Math.round(total.st * 100)}%</div><div class="what">Seats filled</div><div class="help">Tickets sold compared with how many seats were available</div></div>
+      <div class="card stat tint" style="--c:var(--s4)"><div class="big">${total.sellouts}</div><div class="what">Sold-out shows</div><div class="help">${Math.round(100 * total.sellouts / total.shows)}% of all shows had no tickets left</div></div>
+      <div class="card stat tint" style="--c:var(--s2)"><div class="big">${fmtInt(Math.round(total.perShow))}</div><div class="what">People at the average show</div><div class="help">Tickets sold divided by number of shows</div></div>
     </div>
-    <div class="grid g4 mt">
-      <div class="card call"><div class="l">Top venue by tickets</div><div class="v">${esc(tv.key)}</div><div class="n">${fmtInt(tv.tickets)} tickets &middot; ${tv.shows} shows</div></div>
-      <div class="card call"><div class="l">Top venue by sell-through</div><div class="v">${esc(sv.key)}</div><div class="n">${fmtPct(sv.st)} &middot; ${sv.shows} shows (min ${MIN_SHOWS_ST})</div></div>
-      <div class="card call"><div class="l">Top market by tickets</div><div class="v">${esc(tm.key)}</div><div class="n">${fmtInt(tm.tickets)} tickets &middot; ${tm.shows} shows</div></div>
-      <div class="card call"><div class="l">Top market by sell-through</div><div class="v">${esc(sm.key)}</div><div class="n">${fmtPct(sm.st)} &middot; ${sm.shows} shows (min ${MIN_SHOWS_ST})</div></div>
-    </div>
-    <div class="grid g2 mt">
-      <div class="card" id="ov-v"><div class="card-h"><div><h3>Top venues</h3><div class="sub">Top 10 of ${venues.length}</div></div><div class="ctl"></div></div><div class="body"></div><div class="note"></div></div>
-      <div class="card" id="ov-m"><div class="card-h"><div><h3>Top markets</h3><div class="sub">All ${markets.length} markets</div></div><div class="ctl"></div></div><div class="body"></div><div class="note"></div></div>
-    </div>
-    <div class="card mt" id="ov-g"><div class="card-h"><div><h3>Genre programming</h3><div class="sub">Which genre each venue or market books most often (by number of shows)</div></div><div class="ctl" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"></div></div><div class="tw"></div></div>`;
 
-  const metricOpts = Object.entries(METRICS).map(([k, m]) => [k, m.label]);
-  const rankCard = (sel, list, stateKey, limit, nameKey) => {
-    const card = $(sel, root), body = $(".body", card), note = $(".note", card);
-    const draw = () => {
-      const M = METRICS[f[stateKey]];
-      let rows = list.filter(a => f[stateKey] !== "st" || a.shows >= MIN_SHOWS_ST).sort((a, b) => M.get(b) - M.get(a)).slice(0, limit);
-      barList(body, rows.map(a => ({
-        label: a.key, value: M.get(a), display: M.fmt(M.get(a)),
-        sub: (nameKey === "venue" ? a.first.market + " - " : "") + `${a.shows} show${a.shows > 1 ? "s" : ""} - top: ${a.top}`,
-        tip: `<b>${esc(a.key)}</b><div class="m">${nameKey === "venue" ? esc(a.first.market) + " - capacity " + fmtInt(a.first.capacity) : "Market"}</div>
-          <div class="r"><span>Tickets sold</span><span>${fmtInt(a.tickets)}</span></div><div class="r"><span>Sell-through</span><span>${fmtPct(a.st)}</span></div>
-          <div class="r"><span>Shows</span><span>${a.shows}</span></div>
-          <div class="r"><span>Most-booked genre</span><span>${esc(a.top)}</span></div>`,
-      })));
-      note.textContent = f[stateKey] === "st" ? `Sell-through = tickets sold / total capacity. Ranking includes only entries with at least ${MIN_SHOWS_ST} shows.` : "";
-    };
-    $(".ctl", card).appendChild(seg(metricOpts, f[stateKey], v => { f[stateKey] = v; draw(); }));
-    draw();
-  };
-  rankCard("#ov-v", venues, "vm", 10, "venue");
-  rankCard("#ov-m", markets, "mm", 12, "market");
+    <div class="sect"><h3>Standouts</h3><p>The places and sounds that did best this year.</p></div>
+    <div class="grid g4">
+      <div class="card hl" style="--c:var(--s2)"><span class="bubble">${icon("pin")}</span><div><div class="t">Best city for ticket sales</div><div class="n">${esc(topCity.key)}</div><div class="d">${fmtInt(topCity.tickets)} tickets across ${topCity.shows} shows</div></div></div>
+      <div class="card hl" style="--c:var(--s5)"><span class="bubble">${icon("home")}</span><div><div class="t">Venue with the biggest draw</div><div class="n">${esc(topVenue.key)}</div><div class="d">${fmtInt(topVenue.tickets)} tickets across ${topVenue.shows} shows</div></div></div>
+      <div class="card hl" style="--c:var(--s6)"><span class="bubble">${icon("trend")}</span><div><div class="t">Fullest venue</div><div class="n">${esc(fullVenue.key)}</div><div class="d">${Math.round(fullVenue.st * 100)}% of seats filled over ${fullVenue.shows} shows</div></div></div>
+      <div class="card hl" style="--c:var(--s3)"><span class="bubble">${icon("mic")}</span><div><div class="t">Most popular genre</div><div class="n">${esc(topGenre.key)}</div><div class="d">${fmtInt(topGenre.tickets)} tickets across ${topGenre.shows} shows</div></div></div>
+    </div>
 
-  // genre programming table
-  const gcard = $("#ov-g", root), ctl = $(".ctl", gcard), tw = $(".tw", gcard);
-  const drawTable = () => {
-    const isV = f.gt === "venue";
-    const list = isV ? venues : markets;
-    const tops = [...new Set(list.map(a => a.top))].sort();
-    if (f.gg !== "all" && !tops.includes(f.gg)) f.gg = "all";
-    const sel = ctl.querySelector("select"); sel.innerHTML = `<option value="all">Most-booked genre: all</option>` + tops.map(t => `<option ${t === f.gg ? "selected" : ""}>${esc(t)}</option>`).join("");
-    sel.value = f.gg;
-    const [sk, sd] = f.sort[f.gt];
-    const cols = [
-      ["name", isV ? "Venue" : "Market", a => a.key, true], ...(isV ? [["market", "Market", a => a.first.market, true]] : []),
-      ["shows", "Shows", a => a.shows], ["top", "Most-booked genre", a => a.top, true], ["share", "Share of shows", a => a.share],
-      ["tickets", "Tickets", a => a.tickets], ["st", "Sell-through", a => a.st],
-    ];
-    const rows = list.filter(a => f.gg === "all" || a.top === f.gg);
-    const col = cols.find(c => c[0] === sk) || cols[0];
-    rows.sort((a, b) => { const x = col[2](a), y = col[2](b); return (typeof x === "string" ? x.localeCompare(y) : x - y) * sd; });
-    tw.innerHTML = `<table><thead><tr>${cols.map(c => `<th class="${c[3] ? "l" : ""}" aria-sort="${c[0] === sk ? (sd > 0 ? "ascending" : "descending") : "none"}"><button type="button" data-k="${c[0]}">${esc(c[1])}${c[0] === sk ? (sd > 0 ? " ▲" : " ▼") : ""}</button></th>`).join("")}</tr></thead><tbody>` +
-      rows.map(a => `<tr><td>${esc(a.key)}</td>${isV ? `<td class="l">${esc(a.first.market)}</td>` : ""}<td>${a.shows}</td>
-        <td class="l"><i class="sw" style="background:${FAMILY_COLOR[a.fam]}"></i>${esc(a.top)}</td>
-        <td><span class="minibar" style="width:${Math.round(a.share * 60)}px"></span>${fmtPct(a.share)}</td><td>${fmtInt(a.tickets)}</td><td>${fmtPct(a.st)}</td></tr>`).join("") + `</tbody></table>
-      ${rows.length ? "" : `<div class="empty">Nothing matches.</div>`}`;
-    tw.querySelectorAll("th button").forEach(b => b.onclick = () => { const k = b.dataset.k; f.sort[f.gt] = [k, k === sk ? -sd : (k === "name" || k === "market" || k === "top" ? 1 : -1)]; drawTable(); });
-  };
-  ctl.appendChild(seg([["venue", "Venues"], ["market", "Markets"]], f.gt, v => { f.gt = v; drawTable(); }));
-  const sel = document.createElement("select"); sel.setAttribute("aria-label", "Filter by most-booked genre"); sel.style.cssText = "padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface)";
-  sel.onchange = () => { f.gg = sel.value; drawTable(); };
-  ctl.appendChild(sel);
-  drawTable();
+    <div class="sect"><h3>Where tickets sold</h3><p>Every venue on the map. Bigger circles sold more tickets, and darker circles filled more of their seats.</p></div>
+    <div class="card nohead" id="ov-map"><div class="card-h"><div></div><div class="ctl" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"></div></div><div class="mapbox"><div class="mapsvg"></div>
+      <div class="mapctl"><button type="button" class="z-in" aria-label="Zoom in">+</button><button type="button" class="z-out" aria-label="Zoom out">&minus;</button><button type="button" class="z-reset" aria-label="Reset view" title="Reset view">&#8634;</button></div>
+      <div class="maplegend"><div>Seats filled</div><div class="ramp"></div><div class="rl"><span>50%</span><span>75%</span><span>100%</span></div><div style="margin-top:4px">Circle size = tickets sold</div></div></div></div>
+
+    <div class="sect"><h3>How did tickets sell through the year?</h3><p>Each line is one artist, adding up ticket sales week by week from January. A line reaches 100% when the artist sold every seat they had for the year.</p></div>
+    <div id="ov-lines"></div>
+
+    <div class="sect"><h3>Which artists sold the most?</h3><p>Bars are colored by genre. Click a genre in the index to see only that genre.</p></div>
+    <div id="ov-cols"></div>
+
+    <div class="sect"><h3>How each genre did</h3><p>Each icon fills up to match the share of that genre\'s seats that were filled this year. Click a genre to see how each of its artists did.</p></div>
+    <div id="ov-g"></div>
+
+    <div class="sect"><h3>Quick guide</h3></div>
+    <div class="card"><dl class="gloss">
+      <div><dt>Seats filled (or "full")</dt><dd>Tickets sold divided by the venue's capacity. 100% means a sell-out.</dd></div>
+      <div><dt>Sold-out show</dt><dd>A show where every seat was sold.</dd></div>
+      <div><dt>City (market)</dt><dd>The area a venue serves, such as Toronto or Vancouver.</dd></div>
+      <div><dt>Genre</dt><dd>The style of electronic music an artist plays, such as House or Dubstep.</dd></div>
+      <div><dt>Comp tickets</dt><dd>Free tickets given away. They are left out of every number here.</dd></div>
+    </dl></div>`;
+
+  overviewMap($("#ov-map", root), f, venues, cities);
+  artistLines($("#ov-lines", root), f);
+  artistColumns($("#ov-cols", root), f);
+
+  genreIcons($("#ov-g", root), f);
 }
 
-/* ================= PAGE: Venue map ================= */
-const isDark = () => document.documentElement.dataset.theme === "dark" || (document.documentElement.dataset.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+/* ---- overview: one icon per genre, filled by performance; click to open its artists ---- */
+const GENRE_ICONS = {
+  "House": `<path d="M32 5 2 31h9v26h16V40h10v17h16V31h9z"/>`,
+  "Bass": `<path d="M4 24h12l15-13v42L16 40H4z"/><path d="M41 22a14 14 0 0 1 0 20M50 13a26 26 0 0 1 0 38" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>`,
+  "Trance": `<path d="M3 36C9 8 19 8 25 34s16 26 22 0c3-12 8-13 14-4" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  "Hard Dance": `<path d="M37 3 11 37h16l-4 24 30-38H36z"/>`,
+  "Techno": `<rect x="6" y="30" width="10" height="28" rx="3"/><rect x="20" y="8" width="10" height="50" rx="3"/><rect x="34" y="20" width="10" height="38" rx="3"/><rect x="48" y="38" width="10" height="20" rx="3"/>`,
+  "Big Room": `<path d="M32 4l8 19 21 2-16 14 5 21-18-11-18 11 5-21L3 25l21-2z"/>`,
+};
+function genreIcons(mount, f) {
+  if (!f.gm) f.gm = "tickets";
+  if (f.gopen === undefined) f.gopen = null;
+  const card = document.createElement("div"); card.className = "card nohead";
+  card.innerHTML = `<div class="card-h"><div></div><div class="ctl"></div></div><div class="gicons"></div><div class="gpanel" hidden></div>`;
+  mount.appendChild(card);
+  const grid = $(".gicons", card), panel = $(".gpanel", card);
+  const gid = "gi" + Math.random().toString(36).slice(2, 7);
+  const fams = aggregate(D.shows, s => s.family);
+  const famStats = FAMILIES.map(fam => fams.find(a => a.key === fam)).filter(Boolean);
+  function draw() {
+    const frac = a => a.st;
+    const list = famStats.slice().sort((a, b) => b.st - a.st);
+    grid.innerHTML = list.map((a, i) => {
+      const p = Math.max(0, Math.min(1, frac(a))), id = `${gid}-${i}`, open = f.gopen === a.key, col = FAMILY_COLOR[a.key];
+      const ic = GENRE_ICONS[a.key] || GENRE_ICONS.House;
+      return `<button type="button" class="gi" data-fam="${esc(a.key)}" aria-expanded="${open}" style="--c:${col}">
+        <svg viewBox="0 0 64 64" width="84" height="84" role="img" aria-label="${esc(a.key)} icon, ${Math.round(p * 100)}% filled" style="color:${col}">
+          <defs><clipPath id="${id}"><rect x="0" y="${(64 * (1 - p)).toFixed(1)}" width="64" height="64"/></clipPath><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="0" y1="64" x2="0" y2="${(64 * (1 - p)).toFixed(1)}"><stop offset="0" stop-color="#fff" stop-opacity=".02"/><stop offset=".55" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="${id}m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="url(#${id}g)"/></mask></defs>
+          <g fill="currentColor" opacity=".2">${ic}</g><g fill="currentColor" clip-path="url(#${id})"><g mask="url(#${id}m)">${ic}</g></g>
+        </svg>
+        <span class="gn">${esc(a.key)}</span>
+        <span class="gv">${Math.round(a.st * 100)}% full</span>
+        <span class="gs">${fmtInt(a.tickets)} tickets &middot; ${a.shows} shows</span>
+        <span class="gx">${open ? "Hide artists" : "See artists"}</span>
+      </button>`;
+    }).join("");
+    drawPanel();
+  }
+  function drawPanel() {
+    const fam = f.gopen; panel.hidden = !fam;
+    if (!fam) return;
+    const col = FAMILY_COLOR[fam];
+    const arts = aggregate(D.shows.filter(s => s.family === fam), s => s.artist).sort((a, b) => b.tickets - a.tickets);
+    const maxT = d3.max(arts, a => a.tickets);
+    const venuesTop = aggregate(D.shows.filter(s => s.family === fam), s => s.venue).sort((a, b) => b.shows - a.shows || b.tickets - a.tickets).slice(0, 3);
+    panel.style.setProperty("--c", col);
+    panel.innerHTML = `<div class="gp-h"><h4>${esc(fam)} artists</h4><span>Booked most at ${venuesTop.map(v => esc(v.key)).join(", ")}</span></div>
+      <div class="gp-cols"><span>Artist</span><span>Tickets sold</span><span class="r">Seats filled</span><span class="r">Shows</span></div>` +
+      arts.map(a => `<div class="gp-row"><span class="nm">${esc(a.key)}<small>${esc(a.first.sub)}</small></span>
+        <span class="bar"><i style="width:${(100 * a.tickets / maxT).toFixed(1)}%"></i><b>${fmtInt(a.tickets)}</b></span>
+        <span class="r"><span class="st"><i style="width:${Math.round(a.st * 100)}%"></i></span>${Math.round(a.st * 100)}%</span><span class="r">${a.shows}</span></div>`).join("");
+  }
+  grid.addEventListener("click", e => {
+    const b = e.target.closest(".gi"); if (!b) return;
+    f.gopen = f.gopen === b.dataset.fam ? null : b.dataset.fam;
+    draw();
+    if (f.gopen) panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  });
+  draw();
+}
+
+/* ---- overview: venue performance map ---- */
+function overviewMap(card, f, venues, cities) {
+  const host = $(".mapsvg", card), svg = d3.select(host).append("svg");
+  const gAll = svg.append("g"), gLand = gAll.append("g"), gMk = gAll.append("g"), gLb = gAll.append("g");
+  let proj, W, H, zoom, k = 1, items = [], labels = [];
+  const cityPts = () => [...d3.group(D.venues, v => v.market)].map(([name, vs]) => ({ name, lon: d3.mean(vs, v => v.lon), lat: d3.mean(vs, v => v.lat) }));
+  const ctl = $(".ctl", card);
+  ctl.appendChild(seg([["venue", "Venues"], ["market", "Cities"]], f.mapMode, v => { f.mapMode = v; draw(); }));
+  const jump = document.createElement("select"); jump.setAttribute("aria-label", "Zoom to a city"); jump.style.cssText = "padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface)";
+  jump.innerHTML = `<option value="">Zoom to a city...</option>` + marketOptions().map(o => `<option>${esc(o.v)}</option>`).join("");
+  ctl.appendChild(jump);
+
+  function layout() {
+    W = Math.max(320, host.clientWidth); H = Math.round(Math.max(380, Math.min(560, W * 0.5)));
+    svg.attr("viewBox", `0 0 ${W} ${H}`).attr("height", H);
+    proj = d3.geoConicConformal().parallels([49, 60]).rotate([96, 0]);
+    proj.fitExtent([[14, 14], [W - 14, H - 14]], { type: "MultiPoint", coordinates: [[-125.5, 44.2], [-61, 44.2], [-125.5, 54.2], [-61, 54.2]] });
+    const path = d3.geoPath(proj);
+    gLand.selectAll("path").data(D.geo.features).join("path").attr("class", d => "land" + (d.properties.name === "Canada" ? "" : " other")).attr("d", path);
+    zoom = d3.zoom().scaleExtent([1, 60]).translateExtent([[-W * .3, -H * .3], [W * 1.3, H * 1.3]]).on("zoom", e => { gAll.attr("transform", e.transform); k = e.transform.k; scaleMarks(); });
+    svg.call(zoom).on("dblclick.zoom", null);
+  }
+  function scaleMarks() {
+    const s = Math.pow(k, 0.65);
+    gMk.selectAll("circle").attr("r", d => d.r / s).attr("stroke-width", 1.4 / k);
+    gLb.selectAll("text").attr("font-size", 10.5 / k).attr("stroke-width", 3 / k).attr("x", d => d.px + 7 / k).attr("y", d => d.py - 7 / k);
+  }
+  function flyTo(pts, maxK) {
+    const xy = pts.map(p => proj([p.lon, p.lat]));
+    const [x0, x1] = d3.extent(xy, p => p[0]), [y0, y1] = d3.extent(xy, p => p[1]);
+    const kk = Math.min(maxK, 0.7 / Math.max((x1 - x0) / W, (y1 - y0) / H, 0.001));
+    svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(Math.max(1, kk)).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
+  }
+  jump.onchange = () => { if (jump.value) { flyTo(D.venues.filter(v => v.market === jump.value), 14); jump.value = ""; } };
+  $(".z-in", card).onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1.6);
+  $(".z-out", card).onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.6);
+  $(".z-reset", card).onclick = () => svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity);
+
+  function draw() {
+    const isV = f.mapMode === "venue";
+    const ramp = sellRamp(), color = d3.scaleSequential(ramp).domain([0.5, 1]).clamp(true);
+    $(".ramp", card).style.background = `linear-gradient(90deg, ${d3.range(0, 1.01, .25).map(t => ramp(t)).join(",")})`;
+    const info = isV ? new Map(D.venues.map(v => [v.name, v])) : new Map(cityPts().map(m => [m.name, m]));
+    items = (isV ? venues : cities).map(a => { const v = info.get(a.key); return { ...a, name: a.key, lon: v.lon, lat: v.lat, market: v.market || a.key, r: 3 + (isV ? 0.04 : 0.045) * Math.sqrt(a.tickets) }; }).sort((a, b) => b.r - a.r);
+    gMk.selectAll("circle").data(items, d => d.name).join("circle").attr("class", "mk")
+      .attr("cx", d => proj([d.lon, d.lat])[0]).attr("cy", d => proj([d.lon, d.lat])[1]).style("fill", d => color(d.st)).attr("fill-opacity", .92)
+      .on("pointermove", (ev, d) => showTip(`<b>${esc(d.name)}</b><div class="m">${isV ? esc(d.market) : d.shows + " shows in this city"}</div>
+        <div class="r"><span>Tickets sold</span><span>${fmtInt(d.tickets)}</span></div><div class="r"><span>Seats filled</span><span>${Math.round(d.st * 100)}%</span></div>
+        <div class="r"><span>Shows</span><span>${d.shows}</span></div><div class="r"><span>Most-booked genre</span><span>${esc(d.top)}</span></div>`, ev))
+      .on("pointerleave", hideTip)
+      .on("click", (ev, d) => flyTo(isV ? [d] : D.venues.filter(v => v.market === d.name), isV ? 12 : 10));
+    labels = cityPts().map(m => ({ ...m, px: proj([m.lon, m.lat])[0], py: proj([m.lon, m.lat])[1] }));
+    gLb.selectAll("text").data(labels, d => d.name).join("text").attr("class", "mlabel").text(d => d.name);
+    scaleMarks();
+  }
+  layout(); draw();
+  let lastW = host.clientWidth;
+  observe(host, () => { if (Math.abs(host.clientWidth - lastW) > 4) { lastW = host.clientWidth; layout(); draw(); } });
+}
+
+/* ---- overview: cumulative ticket sales through the year, one line per artist ---- */
+function artistLines(mount, f) {
+  const c = chartCard({ title: "", sub: "", controls: [] });
+  c.card.classList.add("nohead");
+  mount.appendChild(c.card);
+  const names = D.artists.map(a => a.name), famOf = new Map(D.artists.map(a => [a.name, a.family]));
+  const DAY = 864e5, y0 = new Date(2026, 0, 1);
+  const weeks = d3.range(0, 53).map(k => new Date(Math.min(+y0 + k * 7 * DAY, +new Date(2026, 11, 31))));
+  // tickets sold by each show at a date: piecewise-linear through its weekly counts, flat after the show
+  const showCum = s => {
+    const w = D.weekly.get(s.id), sd = +parseDay(s.date);
+    const pts = w.map((r, i) => ({ t: i <= 16 ? sd - (17 - i) * 7 * DAY : i === 17 ? sd - DAY : sd, v: r.cum }));
+    return t => {
+      if (t <= pts[0].t) return 0; if (t >= pts[pts.length - 1].t) return pts[pts.length - 1].v;
+      const j = d3.bisect(pts.map(p => p.t), t), p0 = pts[j - 1], p1 = pts[j];
+      return p0.v + (p1.v - p0.v) * (t - p0.t) / (p1.t - p0.t);
+    };
+  };
+  const series = new Map();
+  for (const n of names) {
+    const sh = D.shows.filter(s => s.artist === n); if (!sh.length) continue;
+    const cap = d3.sum(sh, s => s.capacity), fns = sh.map(showCum);
+    series.set(n, { cap, pts: weeks.map(d => { const T = d3.sum(fns, fn => fn(+d)); return { d, T, p: T / cap * 100 }; }) });
+  }
+  const tot = new Map(names.map(n => [n, d3.sum(D.shows.filter(s => s.artist === n), s => s.tickets)]));
+  const ranked = names.slice().sort((a, b) => tot.get(b) - tot.get(a));
+  const ix = document.createElement("div"); ix.className = "ix"; c.chart.before(ix);
+  let hoverName = null, paths, strokeW = null;
+
+  const drawIndex = () => {
+    ix.innerHTML = `<div class="ix-top"><span class="lab">Index</span><button class="link" data-act="all" type="button">Show all</button><span>Click an artist to see only that artist. Click a genre to see only that genre. Click again to bring everyone back.</span></div>` +
+      `<div class="ix-row"><span class="ix-lab">Genre</span>${FAMILIES.map(fam => `<button class="ix-fam ix-famb" data-fam="${esc(fam)}" type="button" style="--c:${FAMILY_COLOR[fam]}"><i></i>${esc(fam)}</button>`).join("")}</div>` +
+      `<div class="ix-row"><span class="ix-lab">Artists, most tickets first</span>${ranked.map(n => `<button class="ix-chip" type="button" data-a="${esc(n)}" style="--c:${FAMILY_COLOR[famOf.get(n)]}" aria-pressed="${f.lineOn.has(n)}" ><i></i>${esc(n)}</button>`).join("")}</div>`;
+  };
+  ix.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const isolate = m => { const same = f.lineOn.size === m.length && m.every(n => f.lineOn.has(n)); f.lineOn = new Set(same ? names : m); };
+    if (b.dataset.act === "all") f.lineOn = new Set(names);
+    else if (b.dataset.fam) isolate(D.artists.filter(a => a.family === b.dataset.fam).map(a => a.name));
+    else if (b.dataset.a) isolate([b.dataset.a]);
+    drawIndex(); draw();
+  });
+  ix.addEventListener("mouseover", e => { const b = e.target.closest(".ix-chip"); highlight(b ? b.dataset.a : null); });
+  ix.addEventListener("mouseleave", () => highlight(null));
+
+  function highlight(name) {
+    hoverName = name; if (!paths || !strokeW) return;
+    paths.attr("opacity", d => !name || d === name ? 0.95 : 0.12).attr("stroke-width", d => d === name ? strokeW(d) + 1.5 : strokeW(d));
+  }
+  function draw() {
+    const host = c.chart; host.innerHTML = "";
+    const vis = names.filter(n => f.lineOn.has(n) && series.has(n));
+    const fmtW = d3.timeFormat("%b %-d");
+    c.tw.innerHTML = `<table><thead><tr><th class="l">Week ending</th>${vis.map(n => `<th>${esc(n)}</th>`).join("")}</tr></thead><tbody>${weeks.map((d, i) => `<tr><td class="l">${fmtW(d)}</td>${vis.map(n => `<td>${series.get(n).pts[i].p.toFixed(1)}%</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    if (!vis.length) { host.innerHTML = `<div class="empty">No artists selected. Pick some from the index above.</div>`; c.note.textContent = ""; return; }
+    const w = Math.max(320, host.clientWidth), h = 360, m = { t: 12, r: 16, b: 30, l: 48 };
+    const x = d3.scaleTime([weeks[0], weeks[52]], [m.l, w - m.r]);
+    const y = d3.scaleLinear([0, 100], [h - m.b, m.t]);
+    const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("height", h);
+    const g = svg.append("g");
+    const yt = d3.range(0, 101, 20);
+    g.selectAll("line.gridline").data(yt).join("line").attr("class", "gridline").attr("x1", m.l).attr("x2", w - m.r).attr("y1", d => y(d)).attr("y2", d => y(d));
+    const ax = g.append("g").attr("class", "axis");
+    ax.selectAll("text.y").data(yt).join("text").attr("x", m.l - 8).attr("y", d => y(d) + 4).attr("text-anchor", "end").text(d => d + "%");
+    ax.selectAll("text.x").data(d3.timeMonths(y0, new Date(2027, 0, 1))).join("text").attr("x", d => x(new Date(d.getFullYear(), d.getMonth(), 15))).attr("y", h - 9).attr("text-anchor", "middle").text(d => d3.timeFormat("%b")(d));
+    const line = d3.line().x(p => x(p.d)).y(p => y(p.p));
+    const wScale = d3.scaleSqrt([d3.min(tot.values()), d3.max(tot.values())], [1, 5.5]);
+    strokeW = n => +wScale(tot.get(n)).toFixed(2);
+    paths = g.append("g").selectAll("path").data(vis).join("path").attr("fill", "none").style("stroke", n => FAMILY_COLOR[famOf.get(n)]).attr("stroke-width", strokeW).attr("stroke-linejoin", "round").attr("stroke-linecap", "round").attr("opacity", 0.95).attr("d", n => line(series.get(n).pts));
+    const ring = g.append("circle").attr("r", 5).attr("fill", "none").style("stroke", "var(--text)").attr("stroke-width", 2).attr("opacity", 0);
+    g.append("rect").attr("x", m.l).attr("y", m.t).attr("width", w - m.l - m.r).attr("height", h - m.t - m.b).attr("fill", "transparent")
+      .on("pointermove", ev => {
+        const [mx, my] = d3.pointer(ev);
+        const wi = Math.max(0, Math.min(52, Math.round((x.invert(mx) - weeks[0]) / (7 * DAY)))); let bn = null, bd = 26;
+        for (const n of vis) { const d = Math.abs(y(series.get(n).pts[wi].p) - my); if (d < bd) { bd = d; bn = n; } }
+        if (!bn) { ring.attr("opacity", 0); highlight(null); hideTip(); return; }
+        const sr = series.get(bn), p = sr.pts[wi]; ring.attr("cx", x(p.d)).attr("cy", y(p.p)).attr("opacity", 1); highlight(bn);
+        showTip(`<b>${esc(bn)}</b><div class="m">${esc(famOf.get(bn))} - week ending ${d3.timeFormat("%b %-d")(p.d)}</div><div class="r"><span>Tickets sold so far</span><span>${fmtInt(Math.round(p.T))}</span></div><div class="r"><span>Year-end capacity</span><span>${fmtInt(sr.cap)}</span></div><div class="r"><span>Share sold</span><span>${p.p.toFixed(1)}%</span></div><div class="r"><span>Year total</span><span>${fmtInt(tot.get(bn))} tickets</span></div>`, ev);
+      })
+      .on("pointerleave", () => { ring.attr("opacity", 0); highlight(null); hideTip(); });
+    c.note.textContent = `${vis.length} of ${names.length} artists shown. Each line adds up an artist's ticket sales week by week, as a percent of all the seats that artist had for the year. Thicker lines sold more tickets.`;
+    highlight(hoverName);
+  }
+  drawIndex(); draw();
+  let lw = c.chart.clientWidth; observe(c.chart, () => { if (Math.abs(c.chart.clientWidth - lw) > 4) { lw = c.chart.clientWidth; draw(); } });
+}
+
+/* ---- overview: artists as columns, colored by genre ---- */
+function artistColumns(mount, f) {
+  const c = chartCard({ title: "", sub: "", controls: [] });
+  c.card.classList.add("nohead");
+  mount.appendChild(c.card);
+  $(".ctl", c.card).prepend(seg(Object.entries(OV_METRICS).map(([k, m]) => [k, m.label]), f.cm, v => { f.cm = v; draw(); }));
+  const ix = document.createElement("div"); ix.className = "ix"; c.chart.before(ix);
+  const drawIndex = () => {
+    ix.innerHTML = `<div class="ix-top"><span class="lab">Index</span><button class="link" data-act="all" type="button">Show all</button><span>Click a genre to see only that genre. Click again to bring everyone back.</span></div><div class="ix-row">` +
+      FAMILIES.map(fam => `<button class="ix-chip" type="button" data-fam="${esc(fam)}" style="--c:${FAMILY_COLOR[fam]}" aria-pressed="${f.genreOn.has(fam)}"><i></i>${esc(fam)}</button>`).join("") + `</div>`;
+  };
+  ix.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.act === "all") f.genreOn = new Set(FAMILIES);
+    else if (b.dataset.fam) f.genreOn = (f.genreOn.size === 1 && f.genreOn.has(b.dataset.fam)) ? new Set(FAMILIES) : new Set([b.dataset.fam]);
+    drawIndex(); draw();
+  });
+  function draw() {
+    const M = OV_METRICS[f.cm], host = c.chart; host.innerHTML = "";
+    const rows = aggregate(D.shows.filter(s => f.genreOn.has(s.family)), s => s.artist).sort((a, b) => M.get(b) - M.get(a));
+    c.tw.innerHTML = `<table><thead><tr><th>#</th><th class="l">Artist</th><th class="l">Genre</th><th>Shows</th><th>Tickets sold</th><th>Seats filled</th><th>Average crowd</th></tr></thead><tbody>${rows.map((a, i) => `<tr><td>${i + 1}</td><td class="l">${esc(a.key)}</td><td class="l"><i class="sw" style="background:${FAMILY_COLOR[a.fam]}"></i>${esc(a.first.sub)}</td><td>${a.shows}</td><td>${fmtInt(a.tickets)}</td><td>${Math.round(a.st * 100)}%</td><td>${fmtInt(Math.round(a.perShow))}</td></tr>`).join("")}</tbody></table>`;
+    if (!rows.length) { host.innerHTML = `<div class="empty">No genres selected. Pick some from the index above.</div>`; c.note.textContent = ""; return; }
+    const w = Math.max(320, host.clientWidth), h = 340, m = { t: 22, r: 12, b: 58, l: 50 };
+    const x = d3.scaleBand(rows.map(r => r.key), [m.l, w - m.r]).padding(0.28);
+    const y = d3.scaleLinear([0, d3.max(rows, M.get) * 1.08], [h - m.b, m.t]).nice(5);
+    const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("height", h), g = svg.append("g");
+    const yt = y.ticks(5);
+    g.selectAll("line.gridline").data(yt).join("line").attr("class", "gridline").attr("x1", m.l).attr("x2", w - m.r).attr("y1", d => y(d)).attr("y2", d => y(d));
+    const ax = g.append("g").attr("class", "axis");
+    ax.selectAll("text.y").data(yt).join("text").attr("x", m.l - 8).attr("y", d => y(d) + 4).attr("text-anchor", "end").text(d => M.axis(d));
+    const rot = x.bandwidth() < 54;
+    ax.selectAll("text.x").data(rows).join("text").attr("text-anchor", rot ? "end" : "middle").attr("transform", d => rot ? `translate(${x(d.key) + x.bandwidth() / 2},${h - m.b + 14}) rotate(-40)` : `translate(${x(d.key) + x.bandwidth() / 2},${h - m.b + 18})`).text(d => d.key);
+    g.append("g").selectAll("rect").data(rows).join("rect").attr("x", d => x(d.key)).attr("width", x.bandwidth()).attr("y", d => y(M.get(d))).attr("height", d => y(0) - y(M.get(d))).attr("rx", 4).style("fill", d => FAMILY_COLOR[d.fam])
+      .on("pointermove", (ev, d) => { const tv = d3.rollups(d.perShowRows || D.shows.filter(s => s.artist === d.key), v => d3.sum(v, s => s.tickets), s => s.venue).sort((a, b) => b[1] - a[1])[0]; showTip(`<b>${esc(d.key)}</b><div class="m">${esc(d.first.sub)}</div><div class="r"><span>Tickets sold</span><span>${fmtInt(d.tickets)}</span></div><div class="r"><span>Seats filled</span><span>${Math.round(d.st * 100)}%</span></div><div class="r"><span>Average crowd</span><span>${fmtInt(Math.round(d.perShow))}</span></div><div class="r"><span>Shows</span><span>${d.shows}</span></div><div class="r"><span>Top venue</span><span>${esc(tv[0])} (${fmtInt(tv[1])})</span></div>`, ev); })
+      .on("pointerleave", hideTip);
+    g.append("g").selectAll("text").data(rows.slice(0, 3)).join("text").attr("x", d => x(d.key) + x.bandwidth() / 2).attr("y", d => y(M.get(d)) - 6).attr("text-anchor", "middle").style("fill", "var(--text)").attr("font-size", 12).attr("font-weight", 650).text(d => M.fmt(M.get(d)).replace(" full", "").replace(" avg", ""));
+    c.note.textContent = "Labels show the top three. Hover any bar for details.";
+  }
+  drawIndex(); draw();
+  let lw = c.chart.clientWidth; observe(c.chart, () => { if (Math.abs(c.chart.clientWidth - lw) > 4) { lw = c.chart.clientWidth; draw(); } });
+}
+
+/* ================= PAGE: Venues (map) ================= */
+const isDark = () => true;
 function sellRamp() {
   return isDark()
     ? d3.interpolateRgbBasis(["#1757ac", "#338ced", "#84b9f3", "#cce3fd"])
@@ -347,7 +582,7 @@ function sellRamp() {
 
 function renderMap(root) {
   const f = FS.map;
-  root.innerHTML = `<div class="page-head"><div><h2>Venue map</h2><p>Every venue, colored by sell-through. Circle size shows capacity.</p></div><div class="ctl" id="mp-mode"></div></div>
+  root.innerHTML = `<div class="page-head"><div><h2>Venues</h2><p>Every venue on the map. Darker circles mean fuller shows, and bigger circles mean bigger rooms.</p></div><div class="ctl" id="mp-mode"></div></div>
     <div id="mp-filters"></div>
     <div class="maplayout"><div class="card mapwrap"><div id="mp-map"></div>
       <div class="mapctl"><button type="button" id="z-in" aria-label="Zoom in">+</button><button type="button" id="z-out" aria-label="Zoom out">&minus;</button><button type="button" id="z-reset" aria-label="Reset view" title="Reset view">&#8634;</button></div>
@@ -534,10 +769,28 @@ function renderArtists(root) {
   draw();
 }
 
+
+/* ---------------- icons + navigation ---------------- */
+const ICONS = {
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  trend: '<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+};
+const icon = (n, s = 20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+const NAV = [
+  { id: "overview", label: "Overview", icon: "home" },
+  { id: "venues", label: "Venues", icon: "pin" },
+  { id: "trends", label: "Sales trends", icon: "trend" },
+  { id: "artists", label: "Artists", icon: "mic" },
+];
+
 /* ---------------- router + theme ---------------- */
 const PAGE_NOTES = {
-  overview: "Rankings reflect simulated ticket counts only. Venue names are real Canadian venues used for realism; capacities are approximate and no venue has hosted, booked or confirmed any of these shows.",
-  map: "Venue locations are real, but the shows, sell-through and genre bookings shown at each venue are simulated. The basemap is a simplified outline.",
+  overview: "Charts and rankings reflect simulated ticket counts only. Venue names are real Canadian venues used for realism; capacities are approximate and no venue has hosted, booked or confirmed any of these shows.",
+  venues: "Venue locations are real, but the shows, sell-through and genre bookings shown at each venue are simulated. The basemap is a simplified outline.",
   trends: "Monthly totals and weekly sales curves (including day-of-show counts) are generated by a simulation, not observed ticket sales.",
   artists: "Artist 1 to Artist 20 are anonymized placeholders. They do not represent any real artist, and the rankings say nothing about any real artist's performance.",
 };
@@ -546,26 +799,34 @@ function disclaimer(name) {
   a.innerHTML = `<b>Sample data only.</b> All artists, shows, ticket counts and sell-through figures in this prototype are simulated for demonstration. They are not related to any specific artists or to any shows that actually took place in 2026, and should not be used to draw conclusions about real performance.<p>${esc(PAGE_NOTES[name])}</p>`;
   return a;
 }
-const PAGES = { overview: renderOverview, map: renderMap, trends: renderTrends, artists: renderArtists };
+const PAGES = { overview: renderOverview, venues: renderMap, trends: renderTrends, artists: renderArtists };
 function route() {
+  if (location.hash === "#map") { location.replace("#venues"); return; } // old link
   const name = PAGES[location.hash.slice(1)] ? location.hash.slice(1) : "overview";
   cleanup.forEach(fn => { try { fn(); } catch (e) { /* ignore */ } }); cleanup = []; hideTip();
-  document.querySelectorAll("#nav a").forEach(a => { a.classList.toggle("on", a.dataset.page === name); a.setAttribute("aria-current", a.dataset.page === name ? "page" : "false"); });
+  document.querySelectorAll("#menu-nav a").forEach(a => a.setAttribute("aria-current", a.dataset.page === name ? "page" : "false"));
   const root = $("#page"); root.innerHTML = "";
-  PAGES[name](root);
-  root.appendChild(disclaimer(name));
-  document.title = { overview: "Overview", map: "Venue map", trends: "Sales trends", artists: "Artists" }[name] + " - Ticket Count Dashboard";
+  const tabs = document.createElement("nav"); tabs.className = "tabs"; tabs.setAttribute("aria-label", "Pages");
+  tabs.innerHTML = NAV.map(n => `<a class="tab" href="#${n.id}" data-page="${n.id}" aria-current="${n.id === name ? "page" : "false"}">${icon(n.icon)}<span>${esc(n.label)}</span></a>`).join("");
+  root.appendChild(tabs);
+  const content = document.createElement("div"); root.appendChild(content);
+  PAGES[name](content);
+  content.appendChild(disclaimer(name));
+  document.title = NAV.find(n => n.id === name).label + " - Ticket Count Dashboard";
 }
-function initTheme() {
-  const btn = $("#theme"), modes = ["auto", "light", "dark"];
-  let m = "auto"; try { m = localStorage.getItem("tcd-theme") || "auto"; } catch (e) { /* storage unavailable */ }
-  const apply = () => { if (m === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = m; btn.textContent = "Theme: " + m; };
-  apply();
-  btn.onclick = () => { m = modes[(modes.indexOf(m) + 1) % 3]; try { localStorage.setItem("tcd-theme", m); } catch (e) { /* ignore */ } apply(); route(); };
+function initMenu() {
+  const btn = $("#menu-btn"), panel = $("#menu-panel"), nav = $("#menu-nav");
+  nav.innerHTML = NAV.map(n => `<a href="#${n.id}" data-page="${n.id}">${icon(n.icon)}<span>${esc(n.label)}</span></a>`).join("");
+  const set = open => { panel.hidden = !open; btn.setAttribute("aria-expanded", open); btn.setAttribute("aria-label", open ? "Close menu" : "Open menu"); $("#menu-ic").innerHTML = icon(open ? "close" : "menu", 22); };
+  set(false);
+  btn.onclick = e => { e.stopPropagation(); set(panel.hidden); };
+  nav.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
+  document.addEventListener("click", e => { if (!panel.hidden && !e.target.closest(".menu")) set(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
 }
 
 (async function init() {
-  initTheme();
+  initMenu();
   try { D = await loadData(); }
   catch (e) { $("#page").innerHTML = `<div class="card"><h3>Couldn't load the data files</h3><p class="note">${esc(e.message)}. If you opened index.html straight from disk, serve the folder instead (for example: <code>python -m http.server</code>) so the browser can read the CSV files.</p></div>`; return; }
   addEventListener("hashchange", route); route();
