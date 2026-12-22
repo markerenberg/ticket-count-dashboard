@@ -2,8 +2,7 @@
 
 A marketing analytics dashboard for touring music, built to answer one question: **where should the next show go?**
 
-- Repository: https://github.com/markerenberg/ticket-count-dashboard
-- Live site (once GitHub Pages is enabled): https://markerenberg.github.io/ticket-count-dashboard/
+The application lives here: https://markerenberg.github.io/ticket-count-dashboard/
 
 > **Sample data only.** Every artist, show, ticket count and sell-through figure in this project is simulated for prototyping. Nothing here is related to any specific artist or to any show that actually took place in 2026. Venue names are real Canadian venues used for realism; capacities are approximate, and no venue has hosted, booked or confirmed any of these shows.
 
