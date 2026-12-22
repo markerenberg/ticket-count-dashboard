@@ -1,0 +1,21 @@
+venue_id,venue_name,market,city,province,venue_type,capacity,latitude,longitude,total_shows,top_subgenre,top_subgenre_shows,top_subgenre_share_pct,top_genre_family
+V01,REBEL,Toronto,Toronto,ON,Nightclub / Concert Hall,5000,43.6425,-79.354,12,Trance,3,25.0,House
+V02,History,Toronto,Toronto,ON,Concert Hall,2500,43.6783,-79.3126,2,Dubstep,1,50.0,Bass
+V03,Danforth Music Hall,Toronto,Toronto,ON,Theatre,1400,43.677,-79.3513,4,Drum & Bass,2,50.0,Bass
+V04,Echo Beach,Toronto,Toronto,ON,Outdoor Amphitheatre,5000,43.6286,-79.4157,10,Tech House,3,30.0,House
+V05,Coca-Cola Coliseum,Toronto,Toronto,ON,Arena,7500,43.6354,-79.4177,11,Drum & Bass,3,27.3,Bass
+V06,Phoenix Concert Theatre,Toronto,Toronto,ON,Concert Hall,1300,43.6663,-79.3704,8,Melodic Techno,2,25.0,House
+V07,New City Gas,Montreal,Montreal,QC,Nightclub / Concert Hall,2500,45.4812,-73.5604,9,Melodic Techno,3,33.3,Techno
+V08,MTELUS,Montreal,Montreal,QC,Concert Hall,2300,45.5088,-73.5602,10,Afro House,3,30.0,House
+V09,Parc Jean-Drapeau,Montreal,Montreal,QC,Festival Grounds,30000,45.5122,-73.534,5,Dubstep,2,40.0,Bass
+V10,Pacific Coliseum,Vancouver,Vancouver,BC,Arena,15000,49.2827,-123.0426,8,Big Room / Electro House,2,25.0,House
+V11,Commodore Ballroom,Vancouver,Vancouver,BC,Ballroom,990,49.2806,-123.121,1,Techno,1,100.0,Techno
+V12,Fortune Sound Club,Vancouver,Vancouver,BC,Nightclub,600,49.28,-123.1005,1,Deep House,1,100.0,House
+V13,Vogue Theatre,Vancouver,Vancouver,BC,Theatre,1150,49.2807,-123.1215,4,Drum & Bass,1,25.0,Bass
+V14,Palace Theatre,Calgary,Calgary,AB,Theatre / Nightclub,1000,51.0452,-114.0654,6,Future Bass,2,33.3,Bass
+V15,Hifi Club,Calgary,Calgary,AB,Nightclub,1000,51.044,-114.0705,5,Dubstep,2,40.0,Bass
+V16,Edmonton EXPO Centre,Edmonton,Edmonton,AB,Exhibition Hall,6000,53.5792,-113.451,9,Dubstep,3,33.3,Bass
+V17,Burton Cummings Theatre,Winnipeg,Winnipeg,MB,Theatre,1600,49.8951,-97.1385,2,Afro House,1,50.0,House
+V18,Bronson Centre,Ottawa,Ottawa,ON,Theatre / Event Hall,900,45.4086,-75.6902,1,Deep House,1,100.0,House
+V19,Marquee Ballroom,Halifax,Halifax,NS,Ballroom,900,44.656,-63.583,1,Deep House,1,100.0,House
+V20,Imperial Bell,Quebec City,Quebec City,QC,Theatre,1800,46.812,-71.219,3,Techno,2,66.7,Techno

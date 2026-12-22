@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket Count Dashboard (prototype)</title>
+<meta name="claude:search" content="A multipage analytics dashboard prototype for touring electronic music. Pages rank top venues and markets, map venues across Canada by sell-through with genre, artist and capacity filters, chart ticket sales over time and sales pace, and rank artists by tickets sold. It uses simulated sample data and a clean blue-and-neutral look with light and dark themes.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <div>
+      <h1>Ticket Count Dashboard</h1>
+      <p>Touring EDM &middot; Canada &middot; 2026</p>
+    </div>
+  </div>
+  <nav id="nav" aria-label="Pages">
+    <a href="#overview" data-page="overview">Overview</a>
+    <a href="#map" data-page="map">Venue map</a>
+    <a href="#trends" data-page="trends">Sales trends</a>
+    <a href="#artists" data-page="artists">Artists</a>
+  </nav>
+  <div class="top-right">
+    <span class="chip sample" title="All artists, shows and ticket counts are simulated">Sample data</span>
+    <button id="theme" class="btn" type="button" aria-label="Switch color theme">Theme: auto</button>
+  </div>
+</header>
+
+<main id="page" tabindex="-1"><p class="loading">Loading data&hellip;</p></main>
+<footer class="foot">Prototype &middot; Basemap outline adapted from Natural Earth (simplified).</footer>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

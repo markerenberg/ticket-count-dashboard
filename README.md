@@ -2,18 +2,42 @@
 
 A marketing analytics dashboard for touring music, built to answer one question: **where should the next show go?**
 
-## The idea
+> **Sample data only.** Every artist, show, ticket count and sell-through figure in this project is simulated for prototyping. Nothing here is related to any specific artist or to any show that actually took place in 2026. Venue names are real Canadian venues used for realism; capacities are approximate, and no venue has hosted, booked or confirmed any of these shows.
 
-Promoters and marketers spend a lot of time guessing which cities, venues and artists will sell tickets. This project turns ticket count data into a clear picture of what is working, so those decisions can rest on evidence instead of instinct.
+## What it does
 
-The dashboard looks at ticket sales across a set of touring artists and the venues they play, then surfaces:
+A four-page web app that turns ticket count data into a picture of what is working:
 
-- **Top performing markets**: the cities where shows consistently sell well.
-- **Top performing venues**: the rooms that fill up, and the ones that struggle.
-- **Top performing artists**: who draws a crowd, and where.
-- **Genre fit**: which styles of music each venue and market leans toward, so the right acts get matched to the right rooms.
-- **Sales momentum**: how tickets build in the months leading up to a show, and how a show finishes.
+- **Overview:** year-in-review totals, top venues and markets (by tickets, sell-through or tickets per show), and which genre each venue and market books most.
+- **Venue map:** every venue on a map, colored by sell-through, with filters for genre, artist and venue capacity.
+- **Sales trends:** tickets sold by month, and how sales build in the 17 weeks before a show, filterable by artist, genre and market.
+- **Artists:** artists ranked by tickets sold, filterable by genre, city and venue capacity.
 
-## Where it stands
+## The sample data
 
-This is an early prototype. For now it runs on simulated sample data focused on electronic dance music acts playing venues across Canada, so the concept can be explored and refined before any real data is connected.
+20 anonymized artists ("Artist 1" to "Artist 20") across 15 EDM subgenres, 20 Canadian venues in 9 markets, and 112 shows in 2026. Weekly ticket counts lead up to each show, with day-of-show and final tickets (comps excluded).
+
+## Repo layout
+
+- `docs/` is the website (plain HTML, CSS and JavaScript, plus CSV data). It is what GitHub Pages serves.
+- `data/` holds the full sample data exports, including the weekly ticket tracker workbook (`EDM_Weekly_Ticket_Tracker_2026.xlsx`).
+- `scripts/` holds the scripts that generated the sample data (reference only).
+
+## Run it locally
+
+Browsers block reading the CSV files when you open `index.html` straight from disk, so serve the folder:
+
+```
+cd docs
+python -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Deploy with GitHub Pages
+
+In the repository, go to **Settings > Pages**, set the source to **Deploy from a branch**, choose the `main` branch and the `/docs` folder, and save. The site is then available at `https://<your-username>.github.io/ticket-count-dashboard/`. A custom domain can be added under the same settings page.
+
+## Credits
+
+Charts and map projection use [d3](https://d3js.org) (loaded from a CDN). The basemap outline is adapted from [Natural Earth](https://www.naturalearthdata.com) via the `world-atlas` package (public domain), simplified.

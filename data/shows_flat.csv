@@ -1,0 +1,113 @@
+show_id,show_date,artist_name,genre_category,primary_subgenre,genre_family,secondary_subgenre,act_type,bpm_min,bpm_max,energy_level,popularity_tier,venue_name,market,city,province,venue_type,capacity,tickets_sold,comps,sell_through_pct,sold_out,on_sale_date,latitude,longitude
+S001,2026-01-16,Artist 9,EDM,Future Bass,Bass,Trap,Producer,130,160,4,4,Palace Theatre,Calgary,Calgary,AB,Theatre / Nightclub,1000,1000,15,100.0,True,2025-10-31,51.0452,-114.0654
+S004,2026-01-18,Artist 8,EDM,Trance,Trance,Progressive House,DJ/Producer,136,142,4,4,Edmonton EXPO Centre,Edmonton,Edmonton,AB,Exhibition Hall,6000,3955,79,65.9,False,2025-11-07,53.5792,-113.451
+S005,2026-01-20,Artist 19,EDM,Drum & Bass,Bass,Techno,DJ/Producer,170,178,5,4,Phoenix Concert Theatre,Toronto,Toronto,ON,Concert Hall,1300,744,17,57.2,False,2025-09-25,43.6663,-79.3704
+S007,2026-01-31,Artist 19,EDM,Drum & Bass,Bass,Techno,DJ/Producer,170,178,5,4,Edmonton EXPO Centre,Edmonton,Edmonton,AB,Exhibition Hall,6000,4745,113,79.1,False,2025-10-21,53.5792,-113.451
+S008,2026-02-05,Artist 4,EDM,Deep House,House,Afro House,DJ/Producer,118,124,1,3,Bronson Centre,Ottawa,Ottawa,ON,Theatre / Event Hall,900,678,10,75.3,False,2025-11-19,45.4086,-75.6902
+S009,2026-02-06,Artist 10,EDM,Drum & Bass,Bass,Dubstep,DJ,170,178,5,3,Coca-Cola Coliseum,Toronto,Toronto,ON,Arena,7500,5130,61,68.4,False,2025-12-21,43.6354,-79.4177
+S010,2026-02-06,Artist 9,EDM,Future Bass,Bass,Trap,Producer,130,160,4,4,Pacific Coliseum,Vancouver,Vancouver,BC,Arena,15000,13909,303,92.7,False,2025-11-02,49.2827,-123.0426
+S011,2026-02-15,Artist 9,EDM,Future Bass,Bass,Trap,Producer,130,160,4,4,MTELUS,Montreal,Montreal,QC,Concert Hall,2300,1607,45,69.9,False,2025-10-11,45.5088,-73.5602
+S012,2026-02-27,Artist 4,EDM,Deep House,House,Afro House,DJ/Producer,118,124,1,3,MTELUS,Montreal,Montreal,QC,Concert Hall,2300,1659,40,72.1,False,2026-01-04,45.5088,-73.5602
+S013,2026-02-28,Artist 1,EDM,Progressive House,House,Melodic Techno,DJ/Producer,122,128,3,5,Pacific Coliseum,Vancouver,Vancouver,BC,Arena,15000,14535,338,96.9,False,2025-11-16,49.2827,-123.0426
+S014,2026-02-28,Artist 7,EDM,Techno,Techno,Melodic Techno,DJ,128,140,4,4,Edmonton EXPO Centre,Edmonton,Edmonton,AB,Exhibition Hall,6000,3007,30,50.1,False,2025-12-01,53.5792,-113.451
+S016,2026-03-06,Artist 18,EDM,Psytrance,Trance,Trance,Live Act,140,150,5,2,Phoenix Concert Theatre,Toronto,Toronto,ON,Concert Hall,1300,886,14,68.2,False,2025-12-26,43.6663,-79.3704
+S017,2026-03-08,Artist 1,EDM,Progressive House,House,Melodic Techno,DJ/Producer,122,128,3,5,Coca-Cola Coliseum,Toronto,Toronto,ON,Arena,7500,6354,157,84.7,False,2025-11-29,43.6354,-79.4177
+S018,2026-03-08,Artist 2,EDM,Melodic Techno,Techno,Progressive House,Live Act,120,128,3,4,Phoenix Concert Theatre,Toronto,Toronto,ON,Concert Hall,1300,1113,15,85.6,False,2025-12-01,43.6663,-79.3704
+S020,2026-03-13,Artist 3,EDM,Tech House,House,House,DJ,124,128,3,4,REBEL,Toronto,Toronto,ON,Nightclub / Concert Hall,5000,5000,90,100.0,True,2026-01-20,43.6425,-79.354
+S021,2026-03-13,Artist 10,EDM,Drum & Bass,Bass,Dubstep,DJ,170,178,5,3,Palace Theatre,Calgary,Calgary,AB,Theatre / Nightclub,1000,936,24,93.6,False,2025-11-05,51.0452,-114.0654
+S023,2026-03-14,Artist 14,EDM,Dubstep,Bass,Drum & Bass,Producer,140,150,5,3,REBEL,Toronto,Toronto,ON,Nightclub / Concert Hall,5000,3884,41,77.7,False,2025-12-27,43.6425,-79.354
+S024,2026-03-15,Artist 15,EDM,Trance,Trance,Psytrance,DJ,136,142,5,3,REBEL,Toronto,Toronto,ON,Nightclub / Concert Hall,5000,2953,85,59.1,False,2025-12-05,43.6425,-79.354
+S027,2026-03-21,Artist 4,EDM,Deep House,House,Afro House,DJ/Producer,118,124,1,3,Marquee Ballroom,Halifax,Halifax,NS,Ballroom,900,765,9,85.0,False,2026-02-04,44.656,-63.583
+S029,2026-03-27,Artist 13,EDM,Afro House,House,Deep House,DJ/Producer,118,124,3,4,MTELUS,Montreal,Montreal,QC,Concert Hall,2300,2265,29,98.5,False,2026-02-10,45.5088,-73.5602
+S030,2026-03-29,Artist 2,EDM,Melodic Techno,Techno,Progressive House,Live Act,120,128,3,4,New City Gas,Montreal,Montreal,QC,Nightclub / Concert Hall,2500,2285,63,91.4,False,2025-11-26,45.4812,-73.5604
+S032,2026-04-03,Artist 2,EDM,Melodic Techno,Techno,Progressive House,Live Act,120,128,3,4,New City Gas,Montreal,Montreal,QC,Nightclub / Concert Hall,2500,2500,67,100.0,True,2026-02-11,45.4812,-73.5604
+S033,2026-04-03,Artist 14,EDM,Dubstep,Bass,Drum & Bass,Producer,140,150,5,3,MTELUS,Montreal,Montreal,QC,Concert Hall,2300,1626,35,70.7,False,2025-12-13,45.5088,-73.5602
+S035,2026-04-04,Artist 20,EDM,Tech House,House,House,DJ,124,128,3,5,Coca-Cola Coliseum,Toronto,Toronto,ON,Arena,7500,7500,144,100.0,True,2025-12-07,43.6354,-79.4177
+S037,2026-04-09,Artist 2,EDM,Melodic Techno,Techno,Progressive House,Live Act,120,128,3,4,Phoenix Concert Theatre,Toronto,Toronto,ON,Concert Hall,1300,1151,29,88.5,False,2026-02-23,43.6663,-79.3704
+S038,2026-04-09,Artist 13,EDM,Afro House,House,Deep House,DJ/Producer,118,124,3,4,MTELUS,Montreal,Montreal,QC,Concert Hall,2300,1943,28,84.5,False,2026-02-08,45.5088,-73.5602
+S039,2026-04-11,Artist 18,EDM,Psytrance,Trance,Trance,Live Act,140,150,5,2,Palace Theatre,Calgary,Calgary,AB,Theatre / Nightclub,1000,799,19,79.9,False,2026-02-10,51.0452,-114.0654
+S040,2026-04-12,Artist 1,EDM,Progressive House,House,Melodic Techno,DJ/Producer,122,128,3,5,REBEL,Toronto,Toronto,ON,Nightclub / Concert Hall,5000,4362,96,87.2,False,2026-01-06,43.6425,-79.354
+S041,2026-04-12,Artist 13,EDM,Afro House,House,Deep House,DJ/Producer,118,124,3,4,Coca-Cola Coliseum,Toronto,Toronto,ON,Arena,7500,6547,173,87.3,False,2026-02-07,43.6354,-79.4177
+S043,2026-04-18,Artist 20,EDM,Tech House,House,House,DJ,124,128,3,5,REBEL,Toronto,Toronto,ON,Nightclub / Concert Hall,5000,5000,109,100.0,True,2026-01-06,43.6425,-79.354
+S044,2026-04-18,Artist 8,EDM,Trance,Trance,Progressive House,DJ/Producer,136,142,4,4,Phoenix Concert Theatre,Toronto,Toronto,ON,Concert Hall,1300,1038,13,79.8,False,2026-03-02,43.6663,-79.3704
+S047,2026-04-24,Artist 6,EDM,House,House,Tech House,Duo,120,128,4,3,MTELUS,Montreal,Montreal,QC,Concert Hall,2300,2149,62,93.4,False,2025-12-25,45.5088,-73.5602
+S048,2026-04-24,Artist 13,EDM,Afro House,House,Deep House,DJ/Producer,118,124,3,4,Palace Theatre,Calgary,Calgary,AB,Theatre / Nightclub,1000,866,11,86.6,False,2025-12-22,51.0452,-114.0654
+S054,2026-05-09,Artist 12,EDM,Big Room / Electro House,Big Room,Trance,DJ/Producer,126,132,5,5,Pacific Coliseum,Vancouver,Vancouver,BC,Arena,15000,15000,378,100.0,True,2026-01-22,49.2827,-123.0426
+S059,2026-05-18,Artist 3,EDM,Tech House,House,House,DJ,124,128,3,4,New City Gas,Montreal,Montreal,QC,Nightclub / Concert Hall,2500,2002,32,80.1,False,2025-12-30,45.4812,-73.5604
+S063,2026-05-24,Artist 5,EDM,Dubstep,Bass,Trap,Producer,140,150,5,5,REBEL,Toronto,Toronto,ON,Nightclub / Concert Hall,5000,4311,81,86.2,False,2026-02-28,43.6425,-79.354
+S064,2026-05-24,Artist 15,EDM,Trance,Trance,Psytrance,DJ,136,142,5,3,New City Gas,Montreal,Montreal,QC,Nightclub / Concert Hall,2500,1797,31,71.9,False,2026-01-24,45.4812,-73.5604
+S067,2026-05-30,Artist 4,EDM,Deep House,House,Afro House,DJ/Producer,118,124,1,3,Fortune Sound Club,Vancouver,Vancouver,BC,Nightclub,600,528,12,88.0,False,2026-02-15,49.28,-123.1005
+S068,2026-05-31,Artist 11,EDM,Hardstyle,Hard Dance,Big Room / Electro House,DJ/Producer,150,160,5,3,Edmonton EXPO Centre,Edmonton,Edmonton,AB,Exhibition Hall,6000,5143,57,85.7,False,2026-02-24,53.5792,-113.451
+S072,2026-06-11,Artist 2,EDM,Melodic Techno,Techno,Progressive House,Live Act,120,128,3,4,REBEL,Toronto,Toronto,ON,Nightclub / Concert Hall,5000,4821,57,96.4,False,2026-02-01,43.6425,-79.354
+S073,2026-06-11,Artist 20,EDM,Tech House,House,House,DJ,124,128,3,5,Parc Jean-Drapeau,Montreal,Montreal,QC,Festival Grounds,30000,30000,510,100.0,True,2026-04-14,45.5122,-73.534
+S074,2026-06-14,Artist 14,EDM,Dubstep,Bass,Drum & Bass,Producer,140,150,5,3,Edmonton EXPO Centre,Edmonton,Edmonton,AB,Exhibition Hall,6000,5022,65,83.7,False,2026-02-21,53.5792,-113.451
+S076,2026-06-18,Artist 19,EDM,Drum & Bass,Bass,Techno,DJ/Producer,170,178,5,4,MTELUS,Montreal,Montreal,QC,Concert Hall,2300,1929,31,83.9,False,2026-02-19,45.5088,-73.5602
+S078,2026-06-19,Artist 16,EDM,Techno,Techno,Tech House,DJ,128,140,4,3,Commodore Ballroom,Vancouver,Vancouver,BC,Ballroom,990,829,10,83.7,False,2026-03-29,49.2806,-123.121
+S079,2026-06-19,Artist 5,EDM,Dubstep,Bass,Trap,Producer,140,150,5,5,Edmonton EXPO Centre,Edmonton,Edmonton,AB,Exhibition Hall,6000,6000,130,100.0,True,2026-01-30,53.5792,-113.451
+S083,2026-06-22,Artist 1,EDM,Progressive House,House,Melodic Techno,DJ/Producer,122,128,3,5,Echo Beach,Toronto,Toronto,ON,Outdoor Amphitheatre,5000,5000,57,100.0,True,2026-02-05,43.6286,-79.4157
+S087,2026-06-25,Artist 11,EDM,Hardstyle,Hard Dance,Big Room / Electro House,DJ/Producer,150,160,5,3,REBEL,Toronto,Toronto,ON,Nightclub / Concert Hall,5000,3564,73,71.3,False,2026-02-27,43.6425,-79.354
+S089,2026-06-26,Artist 12,EDM,Big Room / Electro House,Big Room,Trance,DJ/Producer,126,132,5,5,Edmonton EXPO Centre,Edmonton,Edmonton,AB,Exhibition Hall,6000,6000,133,100.0,True,2026-04-03,53.5792,-113.451
+S090,2026-06-27,Artist 20,EDM,Tech House,House,House,DJ,124,128,3,5,Echo Beach,Toronto,Toronto,ON,Outdoor Amphitheatre,5000,5000,85,100.0,True,2026-02-18,43.6286,-79.4157
+S091,2026-06-27,Artist 11,EDM,Hardstyle,Hard Dance,Big Room / Electro House,DJ/Producer,150,160,5,3,Edmonton EXPO Centre,Edmonton,Edmonton,AB,Exhibition Hall,6000,6000,100,100.0,True,2026-02-20,53.5792,-113.451
+S093,2026-07-04,Artist 18,EDM,Psytrance,Trance,Trance,Live Act,140,150,5,2,MTELUS,Montreal,Montreal,QC,Concert Hall,2300,1971,19,85.7,False,2026-04-19,45.5088,-73.5602
+S094,2026-07-04,Artist 3,EDM,Tech House,House,House,DJ,124,128,3,4,Hifi Club,Calgary,Calgary,AB,Nightclub,1000,1000,12,100.0,True,2026-05-02,51.044,-114.0705
+S096,2026-07-09,Artist 19,EDM,Drum & Bass,Bass,Techno,DJ/Producer,170,178,5,4,Coca-Cola Coliseum,Toronto,Toronto,ON,Arena,7500,6235,141,83.1,False,2026-04-28,43.6354,-79.4177
+S097,2026-07-09,Artist 20,EDM,Tech House,House,House,DJ,124,128,3,5,Pacific Coliseum,Vancouver,Vancouver,BC,Arena,15000,15000,449,100.0,True,2026-03-10,49.2827,-123.0426
+S098,2026-07-10,Artist 10,EDM,Drum & Bass,Bass,Dubstep,DJ,170,178,5,3,Coca-Cola Coliseum,Toronto,Toronto,ON,Arena,7500,6424,131,85.7,False,2026-03-19,43.6354,-79.4177
+S100,2026-07-21,Artist 1,EDM,Progressive House,House,Melodic Techno,DJ/Producer,122,128,3,5,Pacific Coliseum,Vancouver,Vancouver,BC,Arena,15000,12461,201,83.1,False,2026-05-30,49.2827,-123.0426
+S101,2026-07-22,Artist 12,EDM,Big Room / Electro House,Big Room,Trance,DJ/Producer,126,132,5,5,REBEL,Toronto,Toronto,ON,Nightclub / Concert Hall,5000,5000,124,100.0,True,2026-05-15,43.6425,-79.354
+S109,2026-08-01,Artist 10,EDM,Drum & Bass,Bass,Dubstep,DJ,170,178,5,3,Danforth Music Hall,Toronto,Toronto,ON,Theatre,1400,1372,23,98.0,False,2026-05-11,43.677,-79.3513
+S110,2026-08-02,Artist 20,EDM,Tech House,House,House,DJ,124,128,3,5,Echo Beach,Toronto,Toronto,ON,Outdoor Amphitheatre,5000,5000,82,100.0,True,2026-04-02,43.6286,-79.4157
+S111,2026-08-06,Artist 12,EDM,Big Room / Electro House,Big Room,Trance,DJ/Producer,126,132,5,5,Parc Jean-Drapeau,Montreal,Montreal,QC,Festival Grounds,30000,23659,525,78.9,False,2026-04-15,45.5122,-73.534
+S112,2026-08-07,Artist 18,EDM,Psytrance,Trance,Trance,Live Act,140,150,5,2,New City Gas,Montreal,Montreal,QC,Nightclub / Concert Hall,2500,1768,49,70.7,False,2026-04-14,45.4812,-73.5604
+S115,2026-08-15,Artist 8,EDM,Trance,Trance,Progressive House,DJ/Producer,136,142,4,4,REBEL,Toronto,Toronto,ON,Nightclub / Concert Hall,5000,5000,141,100.0,True,2026-05-30,43.6425,-79.354
+S117,2026-08-18,Artist 18,EDM,Psytrance,Trance,Trance,Live Act,140,150,5,2,Palace Theatre,Calgary,Calgary,AB,Theatre / Nightclub,1000,602,16,60.2,False,2026-06-22,51.0452,-114.0654
+S118,2026-08-20,Artist 15,EDM,Trance,Trance,Psytrance,DJ,136,142,5,3,Danforth Music Hall,Toronto,Toronto,ON,Theatre,1400,1113,20,79.5,False,2026-04-23,43.677,-79.3513
+S119,2026-08-20,Artist 8,EDM,Trance,Trance,Progressive House,DJ/Producer,136,142,4,4,Burton Cummings Theatre,Winnipeg,Winnipeg,MB,Theatre,1600,1535,20,95.9,False,2026-05-15,49.8951,-97.1385
+S120,2026-08-21,Artist 3,EDM,Tech House,House,House,DJ,124,128,3,4,Hifi Club,Calgary,Calgary,AB,Nightclub,1000,1000,25,100.0,True,2026-07-05,51.044,-114.0705
+S122,2026-08-21,Artist 7,EDM,Techno,Techno,Melodic Techno,DJ,128,140,4,4,Imperial Bell,Quebec City,Quebec City,QC,Theatre,1800,1800,40,100.0,True,2026-06-21,46.812,-71.219
+S123,2026-08-23,Artist 20,EDM,Tech House,House,House,DJ,124,128,3,5,Parc Jean-Drapeau,Montreal,Montreal,QC,Festival Grounds,30000,30000,774,100.0,True,2026-06-14,45.5122,-73.534
+S125,2026-08-24,Artist 3,EDM,Tech House,House,House,DJ,124,128,3,4,Echo Beach,Toronto,Toronto,ON,Outdoor Amphitheatre,5000,4449,88,89.0,False,2026-06-04,43.6286,-79.4157
+S126,2026-08-27,Artist 5,EDM,Dubstep,Bass,Trap,Producer,140,150,5,5,Coca-Cola Coliseum,Toronto,Toronto,ON,Arena,7500,6638,98,88.5,False,2026-05-19,43.6354,-79.4177
+S127,2026-08-29,Artist 13,EDM,Afro House,House,Deep House,DJ/Producer,118,124,3,4,Phoenix Concert Theatre,Toronto,Toronto,ON,Concert Hall,1300,1300,34,100.0,True,2026-07-03,43.6663,-79.3704
+S129,2026-08-30,Artist 6,EDM,House,House,Tech House,Duo,120,128,4,3,Echo Beach,Toronto,Toronto,ON,Outdoor Amphitheatre,5000,4379,122,87.6,False,2026-06-06,43.6286,-79.4157
+S130,2026-08-31,Artist 14,EDM,Dubstep,Bass,Drum & Bass,Producer,140,150,5,3,History,Toronto,Toronto,ON,Concert Hall,2500,1564,46,62.6,False,2026-07-07,43.6783,-79.3126
+S131,2026-09-01,Artist 11,EDM,Hardstyle,Hard Dance,Big Room / Electro House,DJ/Producer,150,160,5,3,MTELUS,Montreal,Montreal,QC,Concert Hall,2300,1225,14,53.3,False,2026-06-12,45.5088,-73.5602
+S132,2026-09-04,Artist 19,EDM,Drum & Bass,Bass,Techno,DJ/Producer,170,178,5,4,Vogue Theatre,Vancouver,Vancouver,BC,Theatre,1150,1150,26,100.0,True,2026-04-29,49.2807,-123.1215
+S136,2026-09-05,Artist 7,EDM,Techno,Techno,Melodic Techno,DJ,128,140,4,4,Imperial Bell,Quebec City,Quebec City,QC,Theatre,1800,1800,20,100.0,True,2026-05-01,46.812,-71.219
+S138,2026-09-07,Artist 14,EDM,Dubstep,Bass,Drum & Bass,Producer,140,150,5,3,Hifi Club,Calgary,Calgary,AB,Nightclub,1000,725,12,72.5,False,2026-06-04,51.044,-114.0705
+S141,2026-09-12,Artist 6,EDM,House,House,Tech House,Duo,120,128,4,3,Echo Beach,Toronto,Toronto,ON,Outdoor Amphitheatre,5000,5000,78,100.0,True,2026-06-21,43.6286,-79.4157
+S143,2026-09-19,Artist 8,EDM,Trance,Trance,Progressive House,DJ/Producer,136,142,4,4,Coca-Cola Coliseum,Toronto,Toronto,ON,Arena,7500,7321,88,97.6,False,2026-05-19,43.6354,-79.4177
+S144,2026-09-20,Artist 7,EDM,Techno,Techno,Melodic Techno,DJ,128,140,4,4,Echo Beach,Toronto,Toronto,ON,Outdoor Amphitheatre,5000,3620,88,72.4,False,2026-05-15,43.6286,-79.4157
+S145,2026-09-20,Artist 5,EDM,Dubstep,Bass,Trap,Producer,140,150,5,5,Parc Jean-Drapeau,Montreal,Montreal,QC,Festival Grounds,30000,24562,675,81.9,False,2026-05-30,45.5122,-73.534
+S146,2026-09-21,Artist 2,EDM,Melodic Techno,Techno,Progressive House,Live Act,120,128,3,4,New City Gas,Montreal,Montreal,QC,Nightclub / Concert Hall,2500,2104,48,84.2,False,2026-07-24,45.4812,-73.5604
+S147,2026-09-23,Artist 17,EDM,Trap,Bass,Future Bass,Producer,140,150,4,3,Echo Beach,Toronto,Toronto,ON,Outdoor Amphitheatre,5000,3421,63,68.4,False,2026-07-18,43.6286,-79.4157
+S148,2026-09-25,Artist 10,EDM,Drum & Bass,Bass,Dubstep,DJ,170,178,5,3,Echo Beach,Toronto,Toronto,ON,Outdoor Amphitheatre,5000,4736,116,94.7,False,2026-07-03,43.6286,-79.4157
+S149,2026-09-26,Artist 1,EDM,Progressive House,House,Melodic Techno,DJ/Producer,122,128,3,5,Echo Beach,Toronto,Toronto,ON,Outdoor Amphitheatre,5000,5000,136,100.0,True,2026-07-15,43.6286,-79.4157
+S150,2026-09-27,Artist 5,EDM,Dubstep,Bass,Trap,Producer,140,150,5,5,Parc Jean-Drapeau,Montreal,Montreal,QC,Festival Grounds,30000,23294,648,77.6,False,2026-08-02,45.5122,-73.534
+S151,2026-09-29,Artist 12,EDM,Big Room / Electro House,Big Room,Trance,DJ/Producer,126,132,5,5,Coca-Cola Coliseum,Toronto,Toronto,ON,Arena,7500,7131,114,95.1,False,2026-06-02,43.6354,-79.4177
+S153,2026-10-01,Artist 17,EDM,Trap,Bass,Future Bass,Producer,140,150,4,3,Coca-Cola Coliseum,Toronto,Toronto,ON,Arena,7500,5498,111,73.3,False,2026-06-05,43.6354,-79.4177
+S155,2026-10-03,Artist 13,EDM,Afro House,House,Deep House,DJ/Producer,118,124,3,4,Burton Cummings Theatre,Winnipeg,Winnipeg,MB,Theatre,1600,1330,38,83.1,False,2026-08-03,49.8951,-97.1385
+S159,2026-10-09,Artist 19,EDM,Drum & Bass,Bass,Techno,DJ/Producer,170,178,5,4,Danforth Music Hall,Toronto,Toronto,ON,Theatre,1400,1400,26,100.0,True,2026-08-06,43.677,-79.3513
+S160,2026-10-11,Artist 6,EDM,House,House,Tech House,Duo,120,128,4,3,Vogue Theatre,Vancouver,Vancouver,BC,Theatre,1150,907,25,78.9,False,2026-07-27,49.2807,-123.1215
+S161,2026-10-11,Artist 14,EDM,Dubstep,Bass,Drum & Bass,Producer,140,150,5,3,Hifi Club,Calgary,Calgary,AB,Nightclub,1000,887,24,88.7,False,2026-06-13,51.044,-114.0705
+S162,2026-10-11,Artist 5,EDM,Dubstep,Bass,Trap,Producer,140,150,5,5,Edmonton EXPO Centre,Edmonton,Edmonton,AB,Exhibition Hall,6000,6000,74,100.0,True,2026-07-24,53.5792,-113.451
+S163,2026-10-13,Artist 15,EDM,Trance,Trance,Psytrance,DJ,136,142,5,3,New City Gas,Montreal,Montreal,QC,Nightclub / Concert Hall,2500,1726,21,69.0,False,2026-07-11,45.4812,-73.5604
+S164,2026-10-16,Artist 16,EDM,Techno,Techno,Tech House,DJ,128,140,4,3,History,Toronto,Toronto,ON,Concert Hall,2500,1929,48,77.2,False,2026-08-31,43.6783,-79.3126
+S166,2026-10-18,Artist 3,EDM,Tech House,House,House,DJ,124,128,3,4,Vogue Theatre,Vancouver,Vancouver,BC,Theatre,1150,899,11,78.2,False,2026-07-04,49.2807,-123.1215
+S167,2026-10-24,Artist 7,EDM,Techno,Techno,Melodic Techno,DJ,128,140,4,4,New City Gas,Montreal,Montreal,QC,Nightclub / Concert Hall,2500,2500,66,100.0,True,2026-08-07,45.4812,-73.5604
+S168,2026-10-31,Artist 4,EDM,Deep House,House,Afro House,DJ/Producer,118,124,1,3,Phoenix Concert Theatre,Toronto,Toronto,ON,Concert Hall,1300,1300,16,100.0,True,2026-06-27,43.6663,-79.3704
+S170,2026-11-01,Artist 12,EDM,Big Room / Electro House,Big Room,Trance,DJ/Producer,126,132,5,5,Pacific Coliseum,Vancouver,Vancouver,BC,Arena,15000,12490,160,83.3,False,2026-08-07,49.2827,-123.0426
+S171,2026-11-05,Artist 11,EDM,Hardstyle,Hard Dance,Big Room / Electro House,DJ/Producer,150,160,5,3,Phoenix Concert Theatre,Toronto,Toronto,ON,Concert Hall,1300,852,18,65.5,False,2026-07-25,43.6663,-79.3704
+S173,2026-11-07,Artist 1,EDM,Progressive House,House,Melodic Techno,DJ/Producer,122,128,3,5,Coca-Cola Coliseum,Toronto,Toronto,ON,Arena,7500,7500,139,100.0,True,2026-08-27,43.6354,-79.4177
+S174,2026-11-08,Artist 2,EDM,Melodic Techno,Techno,Progressive House,Live Act,120,128,3,4,Danforth Music Hall,Toronto,Toronto,ON,Theatre,1400,1196,15,85.4,False,2026-07-13,43.677,-79.3513
+S175,2026-11-08,Artist 5,EDM,Dubstep,Bass,Trap,Producer,140,150,5,5,Pacific Coliseum,Vancouver,Vancouver,BC,Arena,15000,12034,227,80.2,False,2026-08-12,49.2827,-123.0426
+S178,2026-11-12,Artist 9,EDM,Future Bass,Bass,Trap,Producer,130,160,4,4,Palace Theatre,Calgary,Calgary,AB,Theatre / Nightclub,1000,978,24,97.8,False,2026-09-24,51.0452,-114.0654
+S181,2026-11-21,Artist 13,EDM,Afro House,House,Deep House,DJ/Producer,118,124,3,4,MTELUS,Montreal,Montreal,QC,Concert Hall,2300,2300,40,100.0,True,2026-07-09,45.5088,-73.5602
+S182,2026-11-21,Artist 17,EDM,Trap,Bass,Future Bass,Producer,140,150,4,3,Hifi Club,Calgary,Calgary,AB,Nightclub,1000,1000,14,100.0,True,2026-07-14,51.044,-114.0705
+S183,2026-11-22,Artist 16,EDM,Techno,Techno,Tech House,DJ,128,140,4,3,New City Gas,Montreal,Montreal,QC,Nightclub / Concert Hall,2500,2240,53,89.6,False,2026-08-03,45.4812,-73.5604
+S184,2026-11-26,Artist 15,EDM,Trance,Trance,Psytrance,DJ,136,142,5,3,REBEL,Toronto,Toronto,ON,Nightclub / Concert Hall,5000,2935,45,58.7,False,2026-08-31,43.6425,-79.354
+S187,2026-12-06,Artist 17,EDM,Trap,Bass,Future Bass,Producer,140,150,4,3,Vogue Theatre,Vancouver,Vancouver,BC,Theatre,1150,935,17,81.3,False,2026-08-16,49.2807,-123.1215
+S190,2026-12-13,Artist 20,EDM,Tech House,House,House,DJ,124,128,3,5,Pacific Coliseum,Vancouver,Vancouver,BC,Arena,15000,12591,219,83.9,False,2026-09-15,49.2827,-123.0426
+S192,2026-12-13,Artist 9,EDM,Future Bass,Bass,Trap,Producer,130,160,4,4,Imperial Bell,Quebec City,Quebec City,QC,Theatre,1800,1145,21,63.6,False,2026-08-21,46.812,-71.219
+S194,2026-12-18,Artist 16,EDM,Techno,Techno,Tech House,DJ,128,140,4,3,REBEL,Toronto,Toronto,ON,Nightclub / Concert Hall,5000,4268,120,85.4,False,2026-10-28,43.6425,-79.354

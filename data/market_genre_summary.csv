@@ -1,0 +1,57 @@
+market,primary_subgenre,genre_family,shows,tickets_sold,avg_sell_through_pct,share_of_shows_pct,rank_by_shows
+Calgary,Tech House,House,2,2000,100.0,18.2,1
+Calgary,Future Bass,Bass,2,1978,98.9,18.2,2
+Calgary,Dubstep,Bass,2,1612,80.6,18.2,3
+Calgary,Psytrance,Trance,2,1401,70.1,18.2,4
+Calgary,Trap,Bass,1,1000,100.0,9.1,5
+Calgary,Drum & Bass,Bass,1,936,93.6,9.1,6
+Calgary,Afro House,House,1,866,86.6,9.1,7
+Edmonton,Dubstep,Bass,3,17022,94.6,33.3,1
+Edmonton,Hardstyle,Hard Dance,2,11143,92.8,22.2,2
+Edmonton,Big Room / Electro House,Big Room,1,6000,100.0,11.1,3
+Edmonton,Drum & Bass,Bass,1,4745,79.1,11.1,4
+Edmonton,Trance,Trance,1,3955,65.9,11.1,5
+Edmonton,Techno,Techno,1,3007,50.1,11.1,6
+Halifax,Deep House,House,1,765,85.0,100.0,1
+Montreal,Tech House,House,3,62002,93.4,12.5,1
+Montreal,Dubstep,Bass,3,49482,76.7,12.5,2
+Montreal,Melodic Techno,Techno,3,6889,91.9,12.5,3
+Montreal,Afro House,House,3,6508,94.3,12.5,4
+Montreal,Techno,Techno,2,4740,94.8,8.3,5
+Montreal,Psytrance,Trance,2,3739,78.2,8.3,6
+Montreal,Trance,Trance,2,3523,70.4,8.3,7
+Montreal,Big Room / Electro House,Big Room,1,23659,78.9,4.2,8
+Montreal,House,House,1,2149,93.4,4.2,9
+Montreal,Drum & Bass,Bass,1,1929,83.9,4.2,10
+Montreal,Deep House,House,1,1659,72.1,4.2,11
+Montreal,Future Bass,Bass,1,1607,69.9,4.2,12
+Montreal,Hardstyle,Hard Dance,1,1225,53.3,4.2,13
+Ottawa,Deep House,House,1,678,75.3,100.0,1
+Quebec City,Techno,Techno,2,3600,100.0,66.7,1
+Quebec City,Future Bass,Bass,1,1145,63.6,33.3,2
+Toronto,Drum & Bass,Bass,7,26041,83.9,14.9,1
+Toronto,Tech House,House,6,31949,98.2,12.8,2
+Toronto,Trance,Trance,6,20360,79.1,12.8,3
+Toronto,Progressive House,House,5,28216,94.4,10.6,4
+Toronto,Dubstep,Bass,4,16397,78.8,8.5,5
+Toronto,Melodic Techno,Techno,4,8281,89.0,8.5,6
+Toronto,Techno,Techno,3,9817,78.3,6.4,7
+Toronto,Big Room / Electro House,Big Room,2,12131,97.6,4.3,8
+Toronto,House,House,2,9379,93.8,4.3,9
+Toronto,Trap,Bass,2,8919,70.8,4.3,10
+Toronto,Afro House,House,2,7847,93.6,4.3,11
+Toronto,Hardstyle,Hard Dance,2,4416,68.4,4.3,12
+Toronto,Deep House,House,1,1300,100.0,2.1,13
+Toronto,Psytrance,Trance,1,886,68.2,2.1,14
+Vancouver,Tech House,House,3,28490,87.4,21.4,1
+Vancouver,Big Room / Electro House,Big Room,2,27490,91.6,14.3,2
+Vancouver,Progressive House,House,2,26996,90.0,14.3,3
+Vancouver,Future Bass,Bass,1,13909,92.7,7.1,4
+Vancouver,Dubstep,Bass,1,12034,80.2,7.1,5
+Vancouver,Drum & Bass,Bass,1,1150,100.0,7.1,6
+Vancouver,Trap,Bass,1,935,81.3,7.1,7
+Vancouver,House,House,1,907,78.9,7.1,8
+Vancouver,Techno,Techno,1,829,83.7,7.1,9
+Vancouver,Deep House,House,1,528,88.0,7.1,10
+Winnipeg,Trance,Trance,1,1535,95.9,50.0,1
+Winnipeg,Afro House,House,1,1330,83.1,50.0,2

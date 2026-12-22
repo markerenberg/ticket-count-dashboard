@@ -1,0 +1,81 @@
+venue_id,venue_name,market,primary_subgenre,genre_family,shows,tickets_sold,avg_sell_through_pct,share_of_shows_pct,rank_by_shows
+V01,REBEL,Toronto,Trance,Trance,3,10888,72.6,25.0,1
+V01,REBEL,Toronto,Tech House,House,2,10000,100.0,16.7,2
+V01,REBEL,Toronto,Dubstep,Bass,2,8195,82.0,16.7,3
+V01,REBEL,Toronto,Big Room / Electro House,Big Room,1,5000,100.0,8.3,4
+V01,REBEL,Toronto,Melodic Techno,Techno,1,4821,96.4,8.3,5
+V01,REBEL,Toronto,Progressive House,House,1,4362,87.2,8.3,6
+V01,REBEL,Toronto,Techno,Techno,1,4268,85.4,8.3,7
+V01,REBEL,Toronto,Hardstyle,Hard Dance,1,3564,71.3,8.3,8
+V02,History,Toronto,Techno,Techno,1,1929,77.2,50.0,1
+V02,History,Toronto,Dubstep,Bass,1,1564,62.6,50.0,2
+V03,Danforth Music Hall,Toronto,Drum & Bass,Bass,2,2772,99.0,50.0,1
+V03,Danforth Music Hall,Toronto,Melodic Techno,Techno,1,1196,85.4,25.0,2
+V03,Danforth Music Hall,Toronto,Trance,Trance,1,1113,79.5,25.0,3
+V04,Echo Beach,Toronto,Tech House,House,3,14449,96.3,30.0,1
+V04,Echo Beach,Toronto,Progressive House,House,2,10000,100.0,20.0,2
+V04,Echo Beach,Toronto,House,House,2,9379,93.8,20.0,3
+V04,Echo Beach,Toronto,Drum & Bass,Bass,1,4736,94.7,10.0,4
+V04,Echo Beach,Toronto,Techno,Techno,1,3620,72.4,10.0,5
+V04,Echo Beach,Toronto,Trap,Bass,1,3421,68.4,10.0,6
+V05,Coca-Cola Coliseum,Toronto,Drum & Bass,Bass,3,17789,79.1,27.3,1
+V05,Coca-Cola Coliseum,Toronto,Progressive House,House,2,13854,92.4,18.2,2
+V05,Coca-Cola Coliseum,Toronto,Tech House,House,1,7500,100.0,9.1,3
+V05,Coca-Cola Coliseum,Toronto,Trance,Trance,1,7321,97.6,9.1,4
+V05,Coca-Cola Coliseum,Toronto,Big Room / Electro House,Big Room,1,7131,95.1,9.1,5
+V05,Coca-Cola Coliseum,Toronto,Dubstep,Bass,1,6638,88.5,9.1,6
+V05,Coca-Cola Coliseum,Toronto,Afro House,House,1,6547,87.3,9.1,7
+V05,Coca-Cola Coliseum,Toronto,Trap,Bass,1,5498,73.3,9.1,8
+V06,Phoenix Concert Theatre,Toronto,Melodic Techno,Techno,2,2264,87.0,25.0,1
+V06,Phoenix Concert Theatre,Toronto,Afro House,House,1,1300,100.0,12.5,2
+V06,Phoenix Concert Theatre,Toronto,Deep House,House,1,1300,100.0,12.5,3
+V06,Phoenix Concert Theatre,Toronto,Trance,Trance,1,1038,79.8,12.5,4
+V06,Phoenix Concert Theatre,Toronto,Psytrance,Trance,1,886,68.2,12.5,5
+V06,Phoenix Concert Theatre,Toronto,Hardstyle,Hard Dance,1,852,65.5,12.5,6
+V06,Phoenix Concert Theatre,Toronto,Drum & Bass,Bass,1,744,57.2,12.5,7
+V07,New City Gas,Montreal,Melodic Techno,Techno,3,6889,91.9,33.3,1
+V07,New City Gas,Montreal,Techno,Techno,2,4740,94.8,22.2,2
+V07,New City Gas,Montreal,Trance,Trance,2,3523,70.4,22.2,3
+V07,New City Gas,Montreal,Tech House,House,1,2002,80.1,11.1,4
+V07,New City Gas,Montreal,Psytrance,Trance,1,1768,70.7,11.1,5
+V08,MTELUS,Montreal,Afro House,House,3,6508,94.3,30.0,1
+V08,MTELUS,Montreal,House,House,1,2149,93.4,10.0,2
+V08,MTELUS,Montreal,Psytrance,Trance,1,1971,85.7,10.0,3
+V08,MTELUS,Montreal,Drum & Bass,Bass,1,1929,83.9,10.0,4
+V08,MTELUS,Montreal,Deep House,House,1,1659,72.1,10.0,5
+V08,MTELUS,Montreal,Dubstep,Bass,1,1626,70.7,10.0,6
+V08,MTELUS,Montreal,Future Bass,Bass,1,1607,69.9,10.0,7
+V08,MTELUS,Montreal,Hardstyle,Hard Dance,1,1225,53.3,10.0,8
+V09,Parc Jean-Drapeau,Montreal,Tech House,House,2,60000,100.0,40.0,1
+V09,Parc Jean-Drapeau,Montreal,Dubstep,Bass,2,47856,79.8,40.0,2
+V09,Parc Jean-Drapeau,Montreal,Big Room / Electro House,Big Room,1,23659,78.9,20.0,3
+V10,Pacific Coliseum,Vancouver,Tech House,House,2,27591,92.0,25.0,1
+V10,Pacific Coliseum,Vancouver,Big Room / Electro House,Big Room,2,27490,91.6,25.0,2
+V10,Pacific Coliseum,Vancouver,Progressive House,House,2,26996,90.0,25.0,3
+V10,Pacific Coliseum,Vancouver,Future Bass,Bass,1,13909,92.7,12.5,4
+V10,Pacific Coliseum,Vancouver,Dubstep,Bass,1,12034,80.2,12.5,5
+V11,Commodore Ballroom,Vancouver,Techno,Techno,1,829,83.7,100.0,1
+V12,Fortune Sound Club,Vancouver,Deep House,House,1,528,88.0,100.0,1
+V13,Vogue Theatre,Vancouver,Drum & Bass,Bass,1,1150,100.0,25.0,1
+V13,Vogue Theatre,Vancouver,Trap,Bass,1,935,81.3,25.0,2
+V13,Vogue Theatre,Vancouver,House,House,1,907,78.9,25.0,3
+V13,Vogue Theatre,Vancouver,Tech House,House,1,899,78.2,25.0,4
+V14,Palace Theatre,Calgary,Future Bass,Bass,2,1978,98.9,33.3,1
+V14,Palace Theatre,Calgary,Psytrance,Trance,2,1401,70.1,33.3,2
+V14,Palace Theatre,Calgary,Drum & Bass,Bass,1,936,93.6,16.7,3
+V14,Palace Theatre,Calgary,Afro House,House,1,866,86.6,16.7,4
+V15,Hifi Club,Calgary,Tech House,House,2,2000,100.0,40.0,1
+V15,Hifi Club,Calgary,Dubstep,Bass,2,1612,80.6,40.0,2
+V15,Hifi Club,Calgary,Trap,Bass,1,1000,100.0,20.0,3
+V16,Edmonton EXPO Centre,Edmonton,Dubstep,Bass,3,17022,94.6,33.3,1
+V16,Edmonton EXPO Centre,Edmonton,Hardstyle,Hard Dance,2,11143,92.8,22.2,2
+V16,Edmonton EXPO Centre,Edmonton,Big Room / Electro House,Big Room,1,6000,100.0,11.1,3
+V16,Edmonton EXPO Centre,Edmonton,Drum & Bass,Bass,1,4745,79.1,11.1,4
+V16,Edmonton EXPO Centre,Edmonton,Trance,Trance,1,3955,65.9,11.1,5
+V16,Edmonton EXPO Centre,Edmonton,Techno,Techno,1,3007,50.1,11.1,6
+V17,Burton Cummings Theatre,Winnipeg,Trance,Trance,1,1535,95.9,50.0,1
+V17,Burton Cummings Theatre,Winnipeg,Afro House,House,1,1330,83.1,50.0,2
+V18,Bronson Centre,Ottawa,Deep House,House,1,678,75.3,100.0,1
+V19,Marquee Ballroom,Halifax,Deep House,House,1,765,85.0,100.0,1
+V20,Imperial Bell,Quebec City,Techno,Techno,2,3600,100.0,66.7,1
+V20,Imperial Bell,Quebec City,Future Bass,Bass,1,1145,63.6,33.3,2
