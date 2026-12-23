@@ -23,7 +23,7 @@ A four-page web app that turns ticket count data into a picture of what is worki
 
 A static, client-side single-page app. There is no server, database, API or build step: the browser loads `index.html`, fetches CSV/GeoJSON files, and computes everything in memory.
 
-- **Language and libraries:** vanilla JavaScript (no framework or bundler) plus [d3](https://d3js.org) v7, loaded from the cdnjs CDN. d3 is used for scales, aggregation (`d3.rollup`/`d3.group`), formatting, line charts, the map projection and pan/zoom.
+- **Language and libraries:** vanilla JavaScript (no framework; the d3 build is the only bundled file) plus a trimmed custom build of [d3](https://d3js.org) v7 (`docs/d3.custom.js`, about 128 KB, hosted with the site). d3 is used for scales, aggregation (`d3.rollup`/`d3.group`), formatting, line charts, the map projection and pan/zoom.
 - **Rendering:** SVG for the map and line charts; plain HTML/CSS for ranked bars and tables.
 - **Routing:** hash-based (`#overview`, `#venues`, `#trends`, `#artists` (the old `#map` link redirects to `#venues`)). Each route has a render function that rebuilds the page; the router clears page observers before switching.
 - **State:** one in-memory filter object per page, so filters survive moving between pages but reset on reload. Nothing is persisted.
@@ -42,7 +42,7 @@ All data lives in `docs/data/` and is loaded once on startup.
 | `weekly_sales_long.csv` | one row per show per time point (112 x 19) | `show_id`, `weeks_out` (17 to 1, then `0`, then `DOS`), `cumulative_tickets`, `new_tickets` |
 | `venues.csv` | one row per venue (20) | `venue_name`, `market`, `city`, `province`, `venue_type`, `capacity`, `latitude`, `longitude` |
 | `artists.csv` | one row per artist (20) | `artist_name`, `primary_subgenre`, `genre_family`, `act_type`, `bpm_min`, `bpm_max`, `energy_level`, `popularity_tier` |
-| `basemap.geojson` | map outline | Canada and the US border region, from Natural Earth 1:50m, clipped to the map window, coordinates rounded to 0.01 degrees (about 170 KB) |
+| `basemap.geojson` | map outline | Canada and the US border region, from Natural Earth 1:50m, clipped to the map window, simplified and rounded to 0.01 degrees (about 54 KB) |
 
 Ticket counts exclude comps. `weeks_out = 0` is the cumulative count through the day before the show (the final week), and `DOS` is the cumulative count including day-of-show sales, which equals `tickets_sold`.
 

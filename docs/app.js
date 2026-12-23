@@ -43,7 +43,7 @@ function parseCSV(text) {
   const [h, ...b] = rows;
   return b.filter(r => r.length === h.length).map(r => Object.fromEntries(h.map((k, i) => [k, r[i]])));
 }
-const getText = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u + " " + r.status); return r.text(); };
+const getText = u => (window.__pre && window.__pre[u]) || fetch(u).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.text(); });
 
 async function loadData() {
   const [sh, wk, ve, ar, geo] = await Promise.all([
