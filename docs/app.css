@@ -178,7 +178,7 @@ tbody tr:hover td { background: var(--surface-2); }
 @media (max-width: 640px) { .top { padding: 12px 12px 0; } .tab { padding: 9px 13px; font-size: 14px; flex: 1 1 calc(50% - 10px); justify-content: center; } }
 
 /* friendly overview */
-.lead { font-size: 18px; line-height: 1.5; max-width: none; text-wrap: pretty; margin: 0 0 18px; }
+.lead { font-size: 18px; line-height: 1.5; max-width: none; margin: 0 0 18px; }
 .lead b { font-weight: 650; }
 .hero h2 { font-size: 26px; margin-bottom: 6px; }
 .stat { padding: 16px 18px; }
