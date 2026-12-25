@@ -292,7 +292,7 @@ function renderOverview(root) {
       <div class="card hl" style="--c:var(--s3)"><span class="bubble">${icon("mic")}</span><div><div class="t">Most popular genre</div><div class="n">${esc(topGenre.key)}</div><div class="d">${fmtInt(topGenre.tickets)} tickets across ${topGenre.shows} shows</div></div></div>
     </div>
 
-    <div class="sect"><h3>Where tickets sold</h3><p>Every venue on the map. Bigger circles sold more tickets, and darker circles filled more of their seats.</p></div>
+    <div class="sect"><h3>Where tickets sold</h3><p>Every venue on the map. Bigger circles sold more tickets, and brighter circles filled more of their seats.</p></div>
     <div class="card nohead" id="ov-map"><div class="card-h"><div></div><div class="ctl" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"></div></div><div class="mapbox"><div class="mapsvg"></div>
       <div class="mapctl"><button type="button" class="z-in" aria-label="Zoom in">+</button><button type="button" class="z-out" aria-label="Zoom out">&minus;</button><button type="button" class="z-reset" aria-label="Reset view" title="Reset view">&#8634;</button></div>
       <div class="maplegend"><div>Seats filled</div><div class="ramp"></div><div class="rl"><span>50%</span><span>75%</span><span>100%</span></div><div style="margin-top:4px">Circle size = tickets sold</div></div></div></div>
@@ -576,13 +576,13 @@ function artistColumns(mount, f) {
 const isDark = () => true;
 function sellRamp() {
   return isDark()
-    ? d3.interpolateRgbBasis(["#1757ac", "#338ced", "#84b9f3", "#cce3fd"])
+    ? d3.interpolateRgbBasis(["#0f3b57", "#1f8db0", "#7fe7ff", "#e8fcff"])
     : d3.interpolateRgbBasis(["#cce3fd", "#6aabf1", "#2370cd", "#0e3d7e"]);
 }
 
 function renderMap(root) {
   const f = FS.map;
-  root.innerHTML = `<div class="page-head"><div><h2>Venues</h2><p>Every venue on the map. Darker circles mean fuller shows, and bigger circles mean bigger rooms.</p></div><div class="ctl" id="mp-mode"></div></div>
+  root.innerHTML = `<div class="page-head"><div><h2>Venues</h2><p>Every venue on the map. Brighter circles mean fuller shows, and bigger circles mean bigger rooms.</p></div><div class="ctl" id="mp-mode"></div></div>
     <div id="mp-filters"></div>
     <div class="maplayout"><div class="card mapwrap"><div id="mp-map"></div>
       <div class="mapctl"><button type="button" id="z-in" aria-label="Zoom in">+</button><button type="button" id="z-out" aria-label="Zoom out">&minus;</button><button type="button" id="z-reset" aria-label="Reset view" title="Reset view">&#8634;</button></div>
