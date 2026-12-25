@@ -15,7 +15,7 @@ A four-page web app that turns ticket count data into a picture of what is worki
 | Overview | `#overview` | Plain-language year in review: headline tiles, standouts, a map of every venue (size = tickets sold, shade = seats filled), a cumulative weekly sales line chart per artist, a top-artists bar chart colored by genre, and genre icons that fill to each genre's seats-filled share and expand to show their artists | Click-to-isolate index on the line and bar charts, venues/cities toggle, metric toggle |
 | Venues | `#venues` | Every venue (or market) on a map, colored by sell-through, sized by capacity, with a ranked list and a details panel | Genre, artist, venue capacity |
 | Sales trends | `#trends` | Tickets sold by month, and sales pace over the 17 weeks before a show (cumulative % of final, or new tickets per week) | Artist, genre, market; group by total, genre or market |
-| Artists | `#artists` | Artists ranked by tickets sold, sell-through or tickets per show, with a table | Genre, city, venue capacity |
+| Artists | `#artists` | An artist network (circles sized by tickets sold, colored by genre), an artist-to-market diagram showing each artist's best-selling markets and venues that could be growth opportunities, and clickable artist cards that open every show played with sell-through and suggested future venues | Genre, city, venue capacity; click-to-select artist |
 
 ## Technical overview
 
@@ -23,7 +23,7 @@ A four-page web app that turns ticket count data into a picture of what is worki
 
 A static, client-side single-page app. There is no server, database, API or build step: the browser loads `index.html`, fetches CSV/GeoJSON files, and computes everything in memory.
 
-- **Language and libraries:** vanilla JavaScript (no framework; the d3 build is the only bundled file) plus a trimmed custom build of [d3](https://d3js.org) v7 (`docs/d3.custom.js`, about 128 KB, hosted with the site). d3 is used for scales, aggregation (`d3.rollup`/`d3.group`), formatting, line charts, the map projection and pan/zoom.
+- **Language and libraries:** vanilla JavaScript (no framework; the d3 build is the only bundled file) plus a trimmed custom build of [d3](https://d3js.org) v7 (`docs/d3.custom.js`, about 144 KB, hosted with the site; it includes the force-layout and drag modules used by the artist network). d3 is used for scales, aggregation (`d3.rollup`/`d3.group`), formatting, line charts, the map projection and pan/zoom.
 - **Rendering:** SVG for the map and line charts; plain HTML/CSS for ranked bars and tables.
 - **Routing:** hash-based (`#overview`, `#venues`, `#trends`, `#artists` (the old `#map` link redirects to `#venues`)). Each route has a render function that rebuilds the page; the router clears page observers before switching.
 - **State:** one in-memory filter object per page, so filters survive moving between pages but reset on reload. Nothing is persisted.
@@ -76,7 +76,7 @@ Replace the files in `docs/data/` with real exports that keep the same column na
 
 ## The sample data
 
-20 anonymized artists ("Artist 1" to "Artist 20") across 15 EDM subgenres, 20 Canadian venues in 9 markets (Toronto, Montreal, Vancouver, Calgary, Edmonton, Winnipeg, Ottawa, Halifax and Quebec City), and 112 shows in 2026. Weekly ticket counts lead up to each show, with day-of-show and final tickets.
+20 anonymized artists ("Artist A" to "Artist T") across 15 EDM subgenres, 20 Canadian venues in 9 markets (Toronto, Montreal, Vancouver, Calgary, Edmonton, Winnipeg, Ottawa, Halifax and Quebec City), and 112 shows in 2026. Weekly ticket counts lead up to each show, with day-of-show and final tickets.
 
 ## Credits
 

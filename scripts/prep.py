@@ -3,7 +3,7 @@ S="/home/claude/out_edm"; O="/home/claude/final"
 keep=["A01","A02","A03","A04","A05","A06","A07","A09","A10","A11","A13","A15","A16","A18","A19","A20","A23","A24","A25","A26"]
 ar=pd.read_csv(f"{S}/artists.csv"); ar=ar[ar.artist_id.isin(keep)].sort_values("artist_id").reset_index(drop=True)
 idmap={o:f"A{i+1:02d}" for i,o in enumerate(ar.artist_id)}
-ar["artist_id"]=ar.artist_id.map(idmap); ar["artist_name"]=[f"Artist {i+1}" for i in range(len(ar))]
+ar["artist_id"]=ar.artist_id.map(idmap); ar["artist_name"]=[f"Artist {chr(65+i)}" for i in range(len(ar))]
 ar["tour_name"]=None
 ar=ar.drop(columns=["tour_name"])
 sh=pd.read_csv(f"{S}/shows.csv"); sh=sh[sh.artist_id.isin(keep)].copy(); sh["artist_id"]=sh.artist_id.map(idmap)

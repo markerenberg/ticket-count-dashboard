@@ -7,7 +7,7 @@
 <title>Ticket Count Dashboard (prototype)</title>
 <meta name="claude:search" content="A multipage analytics dashboard prototype for touring electronic music. Pages rank top venues and markets, map venues across Canada by sell-through with genre, artist and capacity filters, chart ticket sales over time and sales pace, and rank artists by tickets sold. It uses simulated sample data and a clean blue-and-neutral look in a dark theme.">
 <link rel="preload" href="d3.custom.js" as="script">
-<link rel="preload" href="app.js?v=2" as="script">
+<link rel="preload" href="app.js?v=7" as="script">
 <script>
 /* start the data downloads right away, in parallel with the scripts */
 window.__pre = {};
@@ -15,7 +15,7 @@ window.__pre = {};
   window.__pre["data/" + f] = fetch("data/" + f).then(function (r) { if (!r.ok) throw new Error("Could not load data/" + f + " (" + r.status + ")"); return r.text(); });
 });
 </script>
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=7">
 </head>
 <body>
 <header class="top">
@@ -40,6 +40,6 @@ window.__pre = {};
 <div id="tip" class="tip" role="tooltip" hidden></div>
 
 <script src="d3.custom.js" defer></script>
-<script src="app.js?v=2" defer></script>
+<script src="app.js?v=7" defer></script>
 </body>
 </html>
