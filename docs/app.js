@@ -736,16 +736,39 @@ function renderTrends(root) {
 }
 
 /* ================= PAGE: Artists ================= */
+
+/* ---- generic artist avatars: faceless silhouettes, no real people ---- */
+const HAIR = [
+  '<path d="M22 28 A10 10 0 0 1 42 28" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2"/><rect x="19.5" y="26" width="4.5" height="9" rx="2.2" fill="#fff" fill-opacity=".9"/><rect x="40" y="26" width="4.5" height="9" rx="2.2" fill="#fff" fill-opacity=".9"/>',
+  '<path d="M22.5 26 A9.5 9.5 0 0 1 41.5 26 Z" fill="#fff" fill-opacity=".8"/><rect x="30" y="24.6" width="17" height="2.6" rx="1.3" fill="#fff" fill-opacity=".8"/>',
+  '<path d="M20 38 C17 16 47 16 44 38 L40 34 C40 25 24 25 24 34 Z" fill="#fff" fill-opacity=".5"/>',
+  '<polygon points="23.5,23 26.5,12 30,20 32,10 34,20 37.5,12 40.5,23" fill="#fff" fill-opacity=".75"/>',
+  '<path d="M22 28 C21 13 43 13 42 28 L43 44 L38 44 L38 30 L26 30 L26 44 L21 44 Z" fill="#fff" fill-opacity=".5"/>',
+  '<path d="M22.5 25 A9.5 9.5 0 0 1 41.5 25 Z" fill="#fff" fill-opacity=".8"/><rect x="22" y="24" width="20" height="3.2" rx="1.6" fill="#fff" fill-opacity=".55"/><circle cx="32" cy="15.5" r="2.6" fill="#fff" fill-opacity=".9"/>',
+  '<circle cx="32" cy="14.5" r="4.6" fill="#fff" fill-opacity=".7"/><path d="M23 26 A9 9 0 0 1 41 26 Z" fill="#fff" fill-opacity=".5"/>',
+  '<g fill="#fff" fill-opacity=".6"><circle cx="24" cy="23" r="4"/><circle cx="29" cy="19" r="4.6"/><circle cx="35" cy="19" r="4.6"/><circle cx="40" cy="23" r="4"/><circle cx="23" cy="29" r="3.4"/><circle cx="41" cy="29" r="3.4"/></g>',
+];
+function avatar(name, col, st, size) {
+  const n = (name.charCodeAt(name.length - 1) - 65 + 26) % 26, hair = HAIR[(n * 5 + 3) % 8];
+  const phones = (n % 3 === 0 && (n * 5 + 3) % 8 !== 0) ? HAIR[0] : "";
+  const C = 2 * Math.PI * 30, p = Math.max(0, Math.min(1, st)), id = "av" + n + Math.random().toString(36).slice(2, 5);
+  return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" role="img" aria-label="Avatar for ${esc(name)}" style="color:${col}"><defs><clipPath id="${id}"><circle cx="32" cy="32" r="25.5"/></clipPath></defs>
+    <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="2.4"/>
+    <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="${(C * p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/>
+    <g clip-path="url(#${id})"><circle cx="32" cy="32" r="26" fill="currentColor" fill-opacity=".16"/><ellipse cx="32" cy="64" rx="22" ry="19" fill="currentColor" fill-opacity=".7"/><circle cx="32" cy="28" r="9" fill="currentColor"/>${hair}${phones}</g></svg>`;
+}
+
 function renderArtists(root) {
   const f = FS.artists;
   root.innerHTML = `<div class="page-head"><div><h2>Artists</h2><p>Who drew the biggest crowds, and where each artist could grow next.</p></div></div>
     <div id="ar-filters"></div>
-    <div class="card"><div class="card-h"><div><h3>Artist network</h3><div class="sub">Each circle is an artist. Bigger circle = more tickets sold. Colour = genre. Click an artist to see their markets below.</div></div></div>
-      <div class="ng-leg" id="ng-leg"></div><div class="ng-wrap" id="ng"></div></div>
+    <div class="card"><div class="card-h"><div><h3>Artist roster</h3><div class="sub">Click an artist to open their details. The ring around each avatar fills up with the share of seats they filled.</div></div><div class="ctl" id="ar-metric"></div></div><div class="ac-grid" id="ar-table"></div></div>
     <div class="card mt"><div class="card-h"><div><h3>Where this artist sells, and where they could grow</h3><div class="sub">Left: the markets where they sold the most tickets. Right: venues that book their genre but haven't hosted them yet.</div></div><div class="tie-pick"><label for="ar-pick" style="color:var(--text-2);font-size:12.5px">Artist</label><select id="ar-pick"></select></div></div>
       <div class="tie-scroll" id="tie"></div>
       <div class="tie-key"><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#9cc8f7" stroke-width="5" stroke-linecap="round"/></svg>Sold tickets here. Thicker = more tickets.</span><span><svg viewBox="0 0 34 10"><path d="M1 5H33" stroke="#4fd1c0" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/></svg>Growth idea: books this genre, not yet played.</span></div></div>
-    <div class="card mt"><div class="card-h"><div><h3>All artists</h3><div class="sub">Click an artist to select them. The icon fills up with the share of seats they filled.</div></div><div class="ctl" id="ar-metric"></div></div><div class="ac-grid" id="ar-table"></div></div>`;
+    <div class="card mt"><div class="card-h"><div><h3>Artist network</h3><div class="sub">Each circle is an artist. Bigger circle = more tickets sold. Colour = genre. Click an artist to see their markets above.</div></div></div>
+      <div class="ng-leg" id="ng-leg"></div><div class="ng-wrap" id="ng"></div></div>
+`;
   $("#ar-metric").appendChild(seg(Object.entries(METRICS).map(([k, m]) => [k, "Rank by " + m.label.toLowerCase()]), f.metric, v => { f.metric = v; drawTable(); }));
   const cityOpts = [...new Set(D.venues.map(v => v.city))].sort().map(c => ({ v: c, l: c }));
   const shown = () => D.shows.filter(s => genreMatch(s, f.genre) && (f.city === "all" || s.city === f.city) && capMatch(s, f.cap));
@@ -860,11 +883,11 @@ function renderArtists(root) {
     const lab = { tickets: "tickets sold", st: "of seats filled", perShow: "tickets per show" }[f.metric];
     const sid = "ac" + Math.random().toString(36).slice(2, 6);
     $("#ar-table").innerHTML = rows.length ? rows.map((a, i) => {
-      const col = FAMILY_COLOR[a.fam], p = Math.max(0, Math.min(1, a.st)), id = `${sid}-${i}`, ic = GENRE_ICONS[a.fam] || GENRE_ICONS.House, y = (64 * (1 - p)).toFixed(1);
+      const col = FAMILY_COLOR[a.fam], p = Math.max(0, Math.min(1, a.st));
       const w = f.metric === "st" ? a.st : M.get(a) / maxV;
       return `<button type="button" class="ac${a.key === f.sel ? " sel" : ""}" data-a="${esc(a.key)}" style="--c:${col}">
         <span class="ac-rk">${i + 1}</span>
-        <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true" style="color:${col}"><defs><clipPath id="${id}"><rect x="0" y="${y}" width="64" height="64"/></clipPath><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="0" y1="64" x2="0" y2="${y}"><stop offset="0" stop-color="#fff" stop-opacity=".02"/><stop offset=".55" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="${id}m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="url(#${id}g)"/></mask></defs><g fill="currentColor" opacity=".22">${ic}</g><g fill="currentColor" clip-path="url(#${id})"><g mask="url(#${id}m)">${ic}</g></g></svg>
+        ${avatar(a.key, col, a.st, 60)}
         <span class="ac-n">${esc(a.key)}</span><span class="ac-g">${esc(a.first.sub)}</span>
         <span class="ac-v">${big(a)}</span><span class="ac-l">${lab}</span>
         <span class="ac-bar"><i style="width:${(100 * Math.max(.03, w)).toFixed(1)}%"></i></span>
@@ -900,11 +923,11 @@ function renderArtists(root) {
     next.push(...again);
 
     const dfmt = d3.timeFormat("%b %-d");
-    const sid = "m" + Math.random().toString(36).slice(2, 6), ic = GENRE_ICONS[fam] || GENRE_ICONS.House, y = (64 * (1 - Math.min(1, st))).toFixed(1);
+    const sid = "m" + Math.random().toString(36).slice(2, 6);
     const why = n => n.again ? `Proven room: sold out ${n.so} of ${n.n} show${n.n > 1 ? "s" : ""} here (holds ${fmtInt(n.v.capacity)}). Worth another date or a second night` : n.ratio >= 1.15 ? `Room to grow: holds ${fmtInt(n.v.capacity)}, about ${n.ratio.toFixed(1)}x their average crowd` : n.ratio >= .85 ? `Right-sized: holds ${fmtInt(n.v.capacity)}, close to their average crowd` : `Smaller room: holds ${fmtInt(n.v.capacity)}, about ${Math.round(n.ratio * 100)}% of their average crowd. Good for an intimate date`;
     modal = document.createElement("div"); modal.className = "ar-modal"; modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true"); modal.setAttribute("aria-label", name + " details");
     modal.innerHTML = `<div class="ar-panel" style="--c:${col}">
-      <div class="ar-head"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" style="color:${col}"><defs><clipPath id="${sid}"><rect x="0" y="${y}" width="64" height="64"/></clipPath><linearGradient id="${sid}g" gradientUnits="userSpaceOnUse" x1="0" y1="64" x2="0" y2="${y}"><stop offset="0" stop-color="#fff" stop-opacity=".02"/><stop offset=".55" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="${sid}m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="url(#${sid}g)"/></mask></defs><g fill="currentColor" opacity=".22">${ic}</g><g fill="currentColor" clip-path="url(#${sid})"><g mask="url(#${sid}m)">${ic}</g></g></svg>
+      <div class="ar-head">${avatar(name, col, st, 64)}
         <div class="ar-title"><h3>${esc(name)}</h3><span>${esc(sub)} - ${esc(fam)}</span></div><button class="ar-x" type="button" aria-label="Close">&times;</button></div>
       <div class="ar-stats"><div><b>${fmtInt(tix)}</b><span>tickets sold</span></div><div><b>${fmtPct(st)}</b><span>of seats filled</span></div><div><b>${shows.length}</b><span>shows played</span></div><div><b>${outs}</b><span>sold out</span></div></div>
       <h4>Shows played</h4>
@@ -930,14 +953,16 @@ const ICONS = {
   trend: '<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
 };
 const icon = (n, s = 20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 const NAV = [
   { id: "overview", label: "Overview", icon: "home" },
   { id: "venues", label: "Venues", icon: "pin" },
-  { id: "trends", label: "Sales trends", icon: "trend" },
   { id: "artists", label: "Artists", icon: "mic" },
+  { id: "trends", label: "Sales trends", icon: "trend" },
+  { id: "raw", label: "Raw data", icon: "table" },
 ];
 
 /* ---------------- router + theme ---------------- */
@@ -945,14 +970,43 @@ const PAGE_NOTES = {
   overview: "Charts and rankings reflect simulated ticket counts only. Venue names are real Canadian venues used for realism; capacities are approximate and no venue has hosted, booked or confirmed any of these shows.",
   venues: "Venue locations are real, but the shows, sell-through and genre bookings shown at each venue are simulated. The basemap is a simplified outline.",
   trends: "Monthly totals and weekly sales curves (including day-of-show counts) are generated by a simulation, not observed ticket sales.",
-  artists: "Artist A to Artist T are anonymized placeholders. They do not represent any real artist. Growth ideas are simple matches between a genre and the venues that book it in this simulated data, not predictions or recommendations about any real artist or venue.",
+  raw: "This is the simulated weekly ticket tracker. Every number is generated for this prototype and does not describe real shows, venues or artists. Ticket counts exclude comps.",
+  artists: "Artist A to Artist T are anonymized placeholders. They do not represent any real artist. Avatars are generic illustrations, not real people. Growth ideas are simple matches between a genre and the venues that book it in this simulated data, not predictions or recommendations about any real artist or venue.",
 };
 function disclaimer(name) {
   const a = document.createElement("aside"); a.className = "disclaimer"; a.setAttribute("aria-label", "Sample data disclaimer");
   a.innerHTML = `<b>Sample data only.</b> All artists, shows, ticket counts and sell-through figures in this prototype are simulated for demonstration. They are not related to any specific artists or to any shows that actually took place in 2026, and should not be used to draw conclusions about real performance.<p>${esc(PAGE_NOTES[name])}</p>`;
   return a;
 }
-const PAGES = { overview: renderOverview, venues: renderMap, trends: renderTrends, artists: renderArtists };
+/* ================= PAGE: Raw data (weekly ticket tracker) ================= */
+FS.raw = FS.raw || { artist: "all" };
+function renderRaw(root) {
+  const f = FS.raw, nf = d3.format(",");
+  root.innerHTML = `<div class="page-head"><div><h2>Raw data</h2><p>The weekly ticket tracker behind every chart. Each row is one show, with the running total of tickets sold (not counting comps) at each week before the show.</p></div></div>
+    <aside class="raw-blurb" aria-label="About this data"><b>This is sample data.</b> Every number on this page is simulated for the prototype. It does not reflect any live artists, venues or performances, and it should not be used to draw conclusions about real ticket sales.</aside>
+    <div class="filters card"><div class="field"><label for="rw-a">Artist</label><select id="rw-a"></select></div><div class="grow"></div><div class="count" id="rw-n"></div></div>
+    <div class="tw raw-tw" id="rw-t" tabindex="0" role="region" aria-label="Weekly ticket tracker table"></div>
+    <p class="note">W-17 means 17 weeks before the show. "Final week" is the total at the start of the last week, "Day of show" is the tickets sold on the day, and "Final tickets" is the grand total.</p>`;
+  const names = [...new Set(D.shows.map(s => s.artist))].sort();
+  const sel = $("#rw-a", root);
+  sel.innerHTML = `<option value="all">All artists</option>` + names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+  sel.value = names.includes(f.artist) ? f.artist : "all";
+  sel.addEventListener("change", () => { f.artist = sel.value; draw(); });
+  const heads = ["Show", "Date", "Artist", "Venue", "Market", "Capacity"].concat(d3.range(17, 0, -1).map(w => "W-" + w), ["Final week", "Day of show", "Final tickets", "Sell-through"]);
+  function draw() {
+    const rows = D.shows.filter(s => f.artist === "all" || s.artist === f.artist).sort((a, b) => a.artist.localeCompare(b.artist) || a.date.localeCompare(b.date));
+    $("#rw-n", root).textContent = `${rows.length} shows - ${nf(d3.sum(rows, s => s.tickets))} tickets`;
+    const body = rows.map(s => {
+      const w = D.weekly.get(s.id) || [], cells = d3.range(0, 17).map(i => `<td>${w[i] ? nf(w[i].cum) : ""}</td>`).join("");
+      const fin = w[18] ? w[18].cum : s.tickets;
+      return `<tr><td class="l">${esc(s.id)}</td><td class="l">${esc(s.date)}</td><td class="l">${esc(s.artist)}</td><td class="l">${esc(s.venue)}</td><td class="l">${esc(s.market)}</td><td>${nf(s.capacity)}</td>${cells}<td>${w[17] ? nf(w[17].cum) : ""}</td><td>${w[18] ? nf(w[18].add) : ""}</td><td><b>${nf(fin)}</b></td><td>${Math.round(100 * fin / s.capacity)}%</td></tr>`;
+    }).join("");
+    $("#rw-t", root).innerHTML = `<table><thead><tr>${heads.map((h, i) => `<th class="${i < 5 ? "l" : ""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>`;
+  }
+  draw();
+}
+
+const PAGES = { overview: renderOverview, venues: renderMap, trends: renderTrends, artists: renderArtists, raw: renderRaw };
 function route() {
   if (location.hash === "#map") { location.replace("#venues"); return; } // old link
   const name = PAGES[location.hash.slice(1)] ? location.hash.slice(1) : "overview";

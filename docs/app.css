@@ -459,3 +459,14 @@ tbody tr:hover td { background: #0b0e13; }
 @media (max-width: 980px) { .stat, .kpi, .tint { padding-left: 0; border-left: 0; } }
 .tie-t { font-size: 12.5px; font-weight: 400; }
 .tie-s { font-size: 10.5px; }
+
+/* raw data page */
+.raw-tw { max-height: 70vh; overflow: auto; border-top: 1px solid var(--grid); }
+.raw-tw table { font-size: 12.5px; width: max-content; min-width: 100%; }
+.raw-tw th, .raw-tw td { padding: 7px 12px; }
+.raw-tw thead th { position: sticky; top: 0; z-index: 2; }
+.raw-tw td b { font-weight: 500; color: var(--accent); }
+.dl { text-decoration: none; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); display: inline-block; }
+.dl:hover { background: rgba(127,231,255,.08); }
+.raw-blurb { margin: 0 0 24px; padding: 16px 0; border-top: 1px solid var(--accent); border-bottom: 1px solid var(--grid); color: #b4bbc9; font-size: 14px; line-height: 1.7; max-width: 80ch; }
+.raw-blurb b { color: var(--accent); font-weight: 400; }
