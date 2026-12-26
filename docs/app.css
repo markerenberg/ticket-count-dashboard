@@ -470,3 +470,16 @@ tbody tr:hover td { background: #0b0e13; }
 .dl:hover { background: rgba(127,231,255,.08); }
 .raw-blurb { margin: 0 0 24px; padding: 16px 0; border-top: 1px solid var(--accent); border-bottom: 1px solid var(--grid); color: #b4bbc9; font-size: 14px; line-height: 1.7; max-width: 80ch; }
 .raw-blurb b { color: var(--accent); font-weight: 400; }
+
+/* multiselect filter */
+.ms { position: relative; }
+.ms-btn { min-width: 170px; max-width: 250px; padding: 6px 28px 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: transparent; text-align: left; font-weight: 300; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; }
+.ms-btn::after { content: ""; position: absolute; right: 10px; top: 50%; width: 6px; height: 6px; border-right: 1.5px solid var(--text-2); border-bottom: 1.5px solid var(--text-2); transform: translateY(-70%) rotate(45deg); }
+.ms-btn[aria-expanded="true"] { border-color: var(--accent); }
+.ms-pop { position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; width: 250px; background: #07090d; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.85); padding: 6px; }
+.ms-pop[hidden] { display: none; }
+.ms-top { display: flex; justify-content: space-between; padding: 2px 4px 6px; border-bottom: 1px solid var(--grid); }
+.ms-list { max-height: 260px; overflow-y: auto; padding-top: 4px; }
+.ms-opt { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-weight: 300; }
+.ms-opt:hover { background: #0f1218; }
+.ms-opt input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }

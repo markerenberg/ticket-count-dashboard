@@ -24,7 +24,7 @@ const FS = {   // per-page filter state (kept while you move between pages)
   overview: { vm: "tickets", mm: "tickets", gt: "venue", gg: "all", sort: { venue: ["shows", -1], market: ["shows", -1] } },
   map: { genre: "all", artist: "all", cap: new Set(), mode: "venue", sel: null },
   trends: { genre: "all", artist: "all", market: "all", group: "total", pace: "cum" },
-  artists: { genre: "all", city: "all", cap: new Set(), metric: "tickets", sel: null },
+  artists: { genre: "all", people: new Set(), city: "all", cap: new Set(), metric: "tickets", sel: null },
 };
 let cleanup = [];
 
@@ -142,6 +142,7 @@ function filterBar(f, defs, onChange, countFn) {
   const box = document.createElement("div"); box.className = "card filters";
   const count = document.createElement("span"); count.className = "count";
   const refreshCount = () => { count.textContent = countFn(); };
+  const resets = [];
   for (const d of defs) {
     const field = document.createElement("div"); field.className = "field";
     if (d.type === "select") {
@@ -166,6 +167,25 @@ function filterBar(f, defs, onChange, countFn) {
         chips.appendChild(btn);
       }
       field.appendChild(chips);
+    } else if (d.type === "multi") {
+      const id = "f-" + d.k, set = f[d.k];
+      field.innerHTML = `<span class="lab" id="${id}-l">${esc(d.label)}</span>`;
+      const wrap = document.createElement("div"); wrap.className = "ms";
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "ms-btn"; btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-labelledby", id + "-l " + id + "-b"); btn.id = id + "-b";
+      const pop = document.createElement("div"); pop.className = "ms-pop"; pop.hidden = true; pop.setAttribute("role", "group"); pop.setAttribute("aria-label", d.label);
+      pop.innerHTML = `<div class="ms-top"><button type="button" class="link ms-all">Select all</button><button type="button" class="link ms-none">Clear</button></div><div class="ms-list">${d.options.map(o => `<label class="ms-opt"><input type="checkbox" value="${esc(o.v)}"><span>${esc(o.l)}</span></label>`).join("")}</div>`;
+      const boxes = [...pop.querySelectorAll("input")];
+      const label = () => { const n = set.size; btn.textContent = n === 0 ? d.all : n <= 2 ? [...set].sort().join(", ") : n + " artists selected"; boxes.forEach(b => (b.checked = set.has(b.value))); };
+      const setOpen = o => { pop.hidden = !o; btn.setAttribute("aria-expanded", o); };
+      btn.onclick = e => { e.stopPropagation(); setOpen(pop.hidden); };
+      pop.addEventListener("click", e => e.stopPropagation());
+      boxes.forEach(b => b.addEventListener("change", () => { b.checked ? set.add(b.value) : set.delete(b.value); label(); onChange(); refreshCount(); }));
+      pop.querySelector(".ms-all").onclick = () => { boxes.forEach(b => set.add(b.value)); label(); onChange(); refreshCount(); };
+      pop.querySelector(".ms-none").onclick = () => { set.clear(); label(); onChange(); refreshCount(); };
+      const away = e => { if (!box.isConnected) { document.removeEventListener("click", away); document.removeEventListener("keydown", esc2); return; } setOpen(false); };
+      const esc2 = e => { if (e.key === "Escape" && !pop.hidden) { setOpen(false); btn.focus(); } };
+      document.addEventListener("click", away); document.addEventListener("keydown", esc2);
+      wrap.append(btn, pop); field.appendChild(wrap); label(); resets.push(label);
     }
     box.appendChild(field);
   }
@@ -173,6 +193,7 @@ function filterBar(f, defs, onChange, countFn) {
   const reset = document.createElement("button"); reset.type = "button"; reset.className = "link"; reset.textContent = "Reset filters";
   reset.onclick = () => {
     for (const d of defs) { if (d.type === "select") f[d.k] = "all"; else f[d.k].clear(); }
+    resets.forEach(fn => fn());
     box.querySelectorAll("select").forEach(s => (s.value = "all"));
     box.querySelectorAll(".chips button").forEach(b => b.setAttribute("aria-pressed", "false"));
     onChange(); refreshCount();
@@ -771,9 +792,10 @@ function renderArtists(root) {
 `;
   $("#ar-metric").appendChild(seg(Object.entries(METRICS).map(([k, m]) => [k, "Rank by " + m.label.toLowerCase()]), f.metric, v => { f.metric = v; drawTable(); }));
   const cityOpts = [...new Set(D.venues.map(v => v.city))].sort().map(c => ({ v: c, l: c }));
-  const shown = () => D.shows.filter(s => genreMatch(s, f.genre) && (f.city === "all" || s.city === f.city) && capMatch(s, f.cap));
+  const shown = () => D.shows.filter(s => genreMatch(s, f.genre) && (!f.people.size || f.people.has(s.artist)) && (f.city === "all" || s.city === f.city) && capMatch(s, f.cap));
   $("#ar-filters").appendChild(filterBar(f, [
     { k: "genre", label: "Genre", type: "select", all: "All genres", groups: genreGroups() },
+    { k: "people", label: "Artists", type: "multi", all: "All artists", options: [...new Set(D.shows.map(s => s.artist))].sort().map(n => ({ v: n, l: n })) },
     { k: "city", label: "City", type: "select", all: "All cities", options: cityOpts },
     { k: "cap", label: "Venue capacity", type: "chips" },
   ], () => redraw(), () => { const r = shown(); const n = new Set(r.map(s => s.artist)).size; return `${n} artist${n === 1 ? "" : "s"} - ${r.length} show${r.length === 1 ? "" : "s"}`; }));
