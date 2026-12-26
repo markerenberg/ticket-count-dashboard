@@ -325,16 +325,7 @@ function renderOverview(root) {
     <div id="ov-cols"></div>
 
     <div class="sect"><h3>How each genre did</h3><p>Each icon fills up to match the share of that genre\'s seats that were filled this year. Click a genre to see how each of its artists did.</p></div>
-    <div id="ov-g"></div>
-
-    <div class="sect"><h3>Quick guide</h3></div>
-    <div class="card"><dl class="gloss">
-      <div><dt>Seats filled (or "full")</dt><dd>Tickets sold divided by the venue's capacity. 100% means a sell-out.</dd></div>
-      <div><dt>Sold-out show</dt><dd>A show where every seat was sold.</dd></div>
-      <div><dt>City (market)</dt><dd>The area a venue serves, such as Toronto or Vancouver.</dd></div>
-      <div><dt>Genre</dt><dd>The style of electronic music an artist plays, such as House or Dubstep.</dd></div>
-      <div><dt>Comp tickets</dt><dd>Free tickets given away. They are left out of every number here.</dd></div>
-    </dl></div>`;
+    <div id="ov-g"></div>`;
 
   overviewMap($("#ov-map", root), f, venues, cities);
   artistLines($("#ov-lines", root), f);
