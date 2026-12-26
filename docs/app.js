@@ -943,6 +943,13 @@ function renderArtists(root) {
       return { v, again: true, n: sh.length, so, st: d3.sum(sh, s => s.tickets) / d3.sum(sh, s => s.capacity), isNew: false, ratio: v.capacity / avg };
     }).filter(r => r.so >= 1).sort((a, b) => b.st - a.st || b.v.capacity - a.v.capacity).slice(0, 6 - next.length > 2 ? 2 : Math.max(2, 6 - next.length));
     next.push(...again);
+    // possible support: same genre, selling out rooms about the same size as this artist plays
+    const capsSorted = shows.map(s => s.capacity).sort((a, b) => a - b), typCap = capsSorted[Math.floor(capsSorted.length / 2)];
+    const lo = typCap * 0.5, hi = typCap * 2, medOf = a => { const x = a.slice().sort((p, q) => p - q); return x[Math.floor(x.length / 2)]; };
+    const support = [...d3.group(D.shows.filter(s => s.family === fam && s.artist !== name), s => s.artist)].map(([an, sh]) => {
+      const so = sh.filter(s => s.tickets >= s.capacity && s.capacity >= lo && s.capacity <= hi), allSo = sh.filter(s => s.tickets >= s.capacity).length, tc = medOf(sh.map(s => s.capacity));
+      return { an, sub: sh[0].sub, n: sh.length, so: so.length, allSo, cap: so.length ? medOf(so.map(s => s.capacity)) : 0, tc, gap: Math.abs(Math.log(tc / typCap)), st: d3.sum(sh, s => s.tickets) / d3.sum(sh, s => s.capacity) };
+    }).sort((a, b) => (b.so > 0) - (a.so > 0) || b.so - a.so || a.gap - b.gap);
 
     const dfmt = d3.timeFormat("%b %-d");
     const sid = "m" + Math.random().toString(36).slice(2, 6);
@@ -956,6 +963,8 @@ function renderArtists(root) {
       <div class="ar-shows">${shows.map(s => { const p = s.tickets / s.capacity; return `<div class="ar-show"><span class="d">${dfmt(parseDay(s.date))}</span><span class="v"><b>${esc(s.venue)}</b><small>${esc(s.market)}</small></span><span class="b"><i style="width:${Math.min(100, p * 100).toFixed(1)}%"></i></span><span class="p">${Math.round(p * 100)}%${p >= 1 ? ' <em>Sold out</em>' : ""}</span><span class="t">${fmtInt(s.tickets)} of ${fmtInt(s.capacity)}</span></div>`; }).join("")}</div>
       <h4>Venues to try next</h4><p class="ar-note">New venues that book ${esc(fam)}, plus rooms they've already sold out, matched to their average crowd of ${fmtInt(Math.round(avg))}${st >= .9 ? " (they fill most rooms, so larger rooms rank higher)" : ""}.</p>
       <div class="ar-next">${next.length ? next.map((n, i) => `<div class="ar-n"><span class="rk">${i + 1}</span><span class="v"><b>${esc(n.v.name)}</b><small>${esc(n.v.market)}${n.again ? " - return visit" : n.isNew ? " - new market" : ""}</small></span><span class="w">${why(n)}.${n.g ? `<br>Books ${esc(fam)}: ${n.g.shows} show${n.g.shows > 1 ? "s" : ""}, ${Math.round(n.g.st * 100)}% full.` : ""}</span></div>`).join("") : `<div class="empty">No venue in this data fits their crowd size yet.</div>`}</div>
+      <h4>Possible support</h4><p class="ar-note">Every other ${esc(fam)} artist in this data. Artists who have sold out rooms about the same size as ${esc(name)} plays (typically around ${fmtInt(typCap)} seats) come first, then the rest by how close their usual room size is.</p>
+      <div class="ar-sup">${support.length ? support.map(r => `<div class="ar-s">${avatar(r.an, col, r.st, 40)}<span class="v"><b>${esc(r.an)}</b><small>${esc(r.sub)}</small></span><span class="w">${r.so ? `<em class="tag">Similar room size</em> Sold out ${r.so} of ${r.n} show${r.n > 1 ? "s" : ""} in rooms of around ${fmtInt(r.cap)} seats.` : `<em class="tag off">Different room size</em> Usually plays rooms of around ${fmtInt(r.tc)} seats${r.allSo ? ` and has sold out ${r.allSo} of ${r.n} show${r.n > 1 ? "s" : ""}` : ""}.`}<br>Fills ${Math.round(r.st * 100)}% of seats overall.</span></div>`).join("") : `<div class="empty">No other ${esc(fam)} artist in this data.</div>`}</div>
     </div>`;
     document.body.appendChild(modal); document.body.style.overflow = "hidden";
     modal.addEventListener("click", e => { if (e.target === modal || e.target.closest(".ar-x")) closeArtist(); });

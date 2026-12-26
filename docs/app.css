@@ -483,3 +483,10 @@ tbody tr:hover td { background: #0b0e13; }
 .ms-opt { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-weight: 300; }
 .ms-opt:hover { background: #0f1218; }
 .ms-opt input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
+
+.ar-s { display: grid; grid-template-columns: 40px minmax(140px, 1fr) 2fr; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--grid); }
+.ar-s .v b { display: block; font-weight: 400; } .ar-s .v small { color: var(--text-2); font-size: 12px; }
+.ar-s .w { color: var(--text-2); font-size: 12.5px; }
+@media (max-width: 640px) { .ar-s { grid-template-columns: 40px 1fr; } .ar-s .w { grid-column: 1 / -1; } }
+.ar-s .tag { display: inline-block; font-style: normal; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 999px; padding: 1px 8px; margin-right: 6px; }
+.ar-s .tag.off { color: var(--text-2); border-color: var(--border); }
