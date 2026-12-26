@@ -806,7 +806,7 @@ function renderArtists(root) {
   function redraw() {
     agg = aggregate(shown(), s => s.artist).sort((a, b) => b.tickets - a.tickets);
     if (!agg.find(a => a.key === f.sel)) f.sel = agg.length ? agg[0].key : null;
-    $("#ar-pick").innerHTML = agg.map(a => `<option value="${esc(a.key)}">${esc(a.key)}</option>`).join("");
+    $("#ar-pick").innerHTML = agg.slice().sort((a, b) => a.key.localeCompare(b.key)).map(a => `<option value="${esc(a.key)}">${esc(a.key)}</option>`).join("");
     if (f.sel) $("#ar-pick").value = f.sel;
     drawNodes(); drawTies(); drawTable();
   }
